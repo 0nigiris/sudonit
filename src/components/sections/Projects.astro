@@ -9,6 +9,7 @@ import { localePath } from '../../lib/paths';
 import { homeT } from '../../i18n/home';
 import { t } from '../../i18n/ui';
 import VerbCard from '../VerbCard.astro';
+import JiiCardVisual from '../JiiCardVisual.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -33,7 +34,9 @@ const projects = await getProjects(locale);
             photoId={PHOTO_BY_KEY[p.data.key]}
             statusLabel={p.data.status === 'in-progress' ? t(locale, 'status.inProgress') : undefined}
             cta={t(locale, 'showcase.viewProject')}
-          />
+          >
+            {p.data.key === 'jii' && <JiiCardVisual slot="visual" />}
+          </VerbCard>
         ))
       }
     </div>

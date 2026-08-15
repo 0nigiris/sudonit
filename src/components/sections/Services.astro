@@ -1,7 +1,7 @@
 ---
 /**
- * Services — the "hire-me-now" verbs. Emphasis: Creation & AI + Tutoring lead
- * (primary cards); Repair stays available but quieter (one compact strip below).
+ * Services — the "hire-me-now" verbs: Creation & AI · Tutoring · Repair.
+ * All three are equal, full cards now (Repair is a real service, not a footnote).
  * Cards from the content model; neutral WhatsApp CTA.
  */
 import { type Locale } from '../../data/site';
@@ -10,15 +10,11 @@ import { localePath } from '../../lib/paths';
 import { homeT } from '../../i18n/home';
 import { t } from '../../i18n/ui';
 import { whatsappLink } from '../../data/contact';
-import { tint } from '../../data/verbs';
 import VerbCard from '../VerbCard.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const services = await getServices(locale);
-// Creation & Tutoring lead; Repair (verb "fix") is kept but de-emphasized.
-const primary = services.filter((s) => s.data.verb !== 'fix');
-const secondary = services.filter((s) => s.data.verb === 'fix');
 ---
 
 <section class="section section--ruled" id="services">
@@ -30,9 +26,9 @@ const secondary = services.filter((s) => s.data.verb === 'fix');
 
     <p class="services__note" data-reveal>{homeT(locale, 'services.note')}</p>
 
-    <div class="cards2" data-reveal-group>
+    <div class="cards3" data-reveal-group>
       {
-        primary.map((s) => (
+        services.map((s) => (
           <VerbCard
             verb={s.data.verb}
             name={s.data.name}
@@ -43,21 +39,6 @@ const secondary = services.filter((s) => s.data.verb === 'fix');
           />
         ))
       }
-    </div>
-
-    {/* Repair — a real, additional service but a side earner, so it reads as a
-        compact strip (not a full-width hero card): present, clear, not dominant. */}
-    <div class="svc-repair" data-reveal>
-      {secondary.map((s) => (
-        <a class="repair" href={localePath(locale, s.data.key)} style={`--tint:${tint(s.data.verb)}`}>
-          <span class="repair__verb" aria-hidden="true">{s.data.verb === 'fix' ? 'FIX' : s.data.verb}</span>
-          <span class="repair__text">
-            <span class="repair__name">{s.data.name}</span>
-            <span class="repair__line">{s.data.oneLine}</span>
-          </span>
-          <span class="repair__arrow" aria-hidden="true">→</span>
-        </a>
-      ))}
     </div>
 
     <p class="services__cta" data-reveal>
@@ -83,72 +64,6 @@ const secondary = services.filter((s) => s.data.verb === 'fix');
     line-height: var(--lh-body);
     text-wrap: pretty;
   }
-  /* Repair — compact strip below the two leads. A side earner: visible and
-     clickable, but deliberately smaller than the primary cards. */
-  .svc-repair {
-    margin-top: var(--space-4);
-  }
-  .repair {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    /* Taller than a thin strip (~half a full card), full width kept. */
-    padding: var(--space-5) var(--space-4);
-    background: linear-gradient(180deg, var(--c-surface-2), var(--c-surface));
-    border: 1px solid var(--c-line);
-    border-left: 2px solid color-mix(in srgb, var(--tint) 60%, var(--c-line));
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition:
-      border-color var(--dur-micro) var(--ease-settle),
-      transform var(--dur-reveal) var(--ease-settle);
-  }
-  .repair:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--tint) 45%, var(--c-line));
-  }
-  .repair__verb {
-    flex: none;
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: var(--tracking-label);
-    color: var(--tint);
-  }
-  .repair__text {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-3);
-    min-width: 0;
-  }
-  .repair__name {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--fs-h3);
-    color: var(--c-text);
-  }
-  .repair__line {
-    color: var(--c-muted);
-    font-size: var(--fs-small);
-  }
-  .repair__arrow {
-    flex: none;
-    margin-left: auto;
-    color: var(--tint);
-    transition: transform var(--dur-micro) var(--ease-settle);
-  }
-  .repair:hover .repair__arrow { transform: translateX(4px); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .repair,
-    .repair__arrow { transition: none; }
-    .repair:hover { transform: none; }
-    .repair:hover .repair__arrow { transform: none; }
-  }
-  @media (max-width: 560px) {
-    .repair__arrow { display: none; }
-  }
-
   .services__cta {
     margin-top: var(--space-5);
     display: flex;

@@ -3,7 +3,7 @@ key: repair
 name: "Ayuda informática"
 verb: fix
 oneLine: "Ordenadores, móviles, configuración — lo reparo, lo configuro, te lo explico."
-order: 1
+order: 3
 status: available
 pricing: tiers
 tiers:

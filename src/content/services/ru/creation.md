@@ -6,7 +6,7 @@ oneLine: "Фото, видео, сайты и реклама — создаю с
 order: 1
 status: available
 pricing: tiers
-gallery: ["gen1", "gen2", "gen3", "gen4", "gen5", "gen6"]
+gallery: ["gen1", "gen2", "gen3", "gen4"]
 tiers:
   - group: "Картинки и фото"
     name: "ИИ-фото, аватары, портреты"

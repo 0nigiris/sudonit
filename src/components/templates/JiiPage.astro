@@ -1,0 +1,375 @@
+---
+/**
+ * JiiPage — the dedicated page for JII, Alexander's Linux installer.
+ *
+ * A software project, so the set-piece is an honest terminal card with the real
+ * install command (copy-to-clipboard, degrades to selectable text), not a photo.
+ * Everything else is content-driven from the project's frontmatter (lead, points,
+ * howSteps, faq); the install/download plumbing reads from src/data/jii.ts so a
+ * release bump is one edit. Person-first and honest: JII is labelled beta, open
+ * source, and never claims to replace the managers it drives.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { type Locale } from '../../data/site';
+import { VERB_META, tint } from '../../data/verbs';
+import { jiiT } from '../../i18n/jii';
+import { JII } from '../../data/jii';
+import PageHero from '../PageHero.astro';
+import PortfolioLink from '../PortfolioLink.astro';
+import ContactStrip from '../ContactStrip.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  locale: Locale;
+}
+const { entry, locale } = Astro.props;
+const d = entry.data;
+const tc = tint(d.verb);
+const L = jiiT[locale];
+---
+
+<PageHero
+  locale={locale}
+  eyebrow={VERB_META[d.verb].label}
+  tint={tc}
+  name={d.name}
+  oneLine={d.oneLine}
+  statusLabel={`${L.beta} · ${JII.version}`}
+  photoId="J1"
+/>
+
+<article class="jii" style={`--tint:${tc}`}>
+  {/* Install set-piece — the real command, front and centre. */}
+  <section class="section jii__installsec" aria-labelledby="jii-install-h">
+    <div class="container jii__installgrid">
+      <div class="jii__installtext" data-reveal>
+        <h2 class="jii__h" id="jii-install-h">{L.install}</h2>
+        <p class="jii__lead">{L.installLead}</p>
+        <p class="jii__note">{L.installNote}</p>
+      </div>
+
+      <div class="jii__term" data-reveal role="group" aria-label="Install command">
+        <div class="jii__termbar" aria-hidden="true">
+          <span class="jii__dot"></span><span class="jii__dot"></span><span class="jii__dot"></span>
+          <span class="jii__termtitle">bash</span>
+        </div>
+        <div class="jii__termbody">
+          <div class="jii__cmdrow">
+            <code class="jii__cmd"><span class="jii__prompt">$</span> {JII.installCmd}</code>
+            <button
+              type="button"
+              class="jii__copy"
+              data-copy={JII.installCmd}
+              data-label-copy={L.copy}
+              data-label-copied={L.copied}
+              aria-label={L.copy}
+            >{L.copy}</button>
+          </div>
+          <pre class="jii__out" aria-hidden="true"><span class="jii__ok">✓</span> JII {JII.version} — {JII.tagline}
+<span class="jii__dim">→ jii install neovim</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* What it is */}
+  {d.lead && (
+    <section class="section">
+      <div class="container jii__prose" data-reveal>
+        <h2 class="jii__h">{L.what}</h2>
+        {d.lead.split('\n\n').map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+  )}
+
+  {/* Why JII — feature cards */}
+  {d.points && d.points.length > 0 && (
+    <section class="section jii__band">
+      <div class="container">
+        <h2 class="jii__h" data-reveal>{L.why}</h2>
+        <ul class="jii__cards" role="list" data-reveal-group>
+          {d.points.map((p, i) => (
+            <li class="jii__card">
+              <span class="jii__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="jii__ct">{p.t}</h3>
+              <p class="jii__cd">{p.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {/* How it works — numbered */}
+  {d.howSteps && d.howSteps.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2 class="jii__h" data-reveal>{L.how}</h2>
+        <ol class="jii__steps" data-reveal-group>
+          {d.howSteps.map((s, i) => (
+            <li class="jii__step">
+              <span class="jii__step-n">{i + 1}</span>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {/* Other ways to install + links */}
+  <section class="section jii__band" aria-labelledby="jii-other-h">
+    <div class="container">
+      <h2 class="jii__h" id="jii-other-h" data-reveal>{L.otherWays}</h2>
+      <div class="jii__ways" data-reveal-group>
+        <div class="jii__way">
+          <h3 class="jii__wt">{L.packages}</h3>
+          <p class="jii__wd">{L.packagesNote}</p>
+          <a class="cta cta--ghost" href={JII.releases} target="_blank" rel="noopener noreferrer">{L.releases} →</a>
+        </div>
+        <div class="jii__way">
+          <h3 class="jii__wt">GitHub</h3>
+          <p class="jii__wd">{L.fallbackNote}</p>
+          <code class="jii__fallback">{JII.installCmdFallback}</code>
+          <a class="cta cta--ghost" href={JII.repo} target="_blank" rel="noopener noreferrer">{L.viewRepo} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  {d.faq && d.faq.length > 0 && (
+    <section class="section">
+      <div class="container jii__prose">
+        <h2 class="jii__h" data-reveal>{L.faq}</h2>
+        <div class="jii__faq" data-reveal-group>
+          {d.faq.map((f) => (
+            <details class="jii__q">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="container"><PortfolioLink locale={locale} /></div>
+</article>
+
+<ContactStrip locale={locale} />
+
+<script>
+  // Copy-to-clipboard for the install command. Progressive enhancement: without JS the
+  // command is still visible and selectable, so nothing is lost.
+  document.querySelectorAll<HTMLButtonElement>('.jii__copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        return; // clipboard blocked (e.g. insecure context) — leave the text to select
+      }
+      const done = btn.dataset.labelCopied ?? 'Copied';
+      const idle = btn.dataset.labelCopy ?? 'Copy';
+      btn.textContent = done;
+      btn.classList.add('is-copied');
+      window.setTimeout(() => {
+        btn.textContent = idle;
+        btn.classList.remove('is-copied');
+      }, 1600);
+    });
+  });
+</script>
+
+<style>
+  .jii { --maxw: 68ch; }
+  .jii__h {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+    margin-bottom: var(--space-4);
+  }
+  .jii__band {
+    background: var(--c-surface);
+    border-block: 1px solid var(--c-line);
+  }
+  .jii__prose { max-width: var(--maxw); }
+  .jii__prose p { color: var(--c-text); margin-bottom: var(--space-3); }
+
+  /* Install section */
+  .jii__installgrid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .jii__lead { font-size: var(--fs-lead); margin-bottom: var(--space-3); }
+  .jii__note { color: var(--c-muted); font-size: var(--fs-small); max-width: 44ch; }
+
+  /* Terminal card */
+  .jii__term {
+    border: 1px solid var(--c-line-2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--c-base); /* deepest warm tone — reads as a real screen */
+    box-shadow: var(--shadow-lg, 0 24px 60px -32px rgba(0, 0, 0, 0.55));
+  }
+  .jii__termbar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--c-surface-2);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .jii__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c-line-2); }
+  .jii__dot:nth-child(1) { background: color-mix(in srgb, var(--tint) 72%, var(--c-line-2)); }
+  .jii__termtitle {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--c-muted);
+  }
+  .jii__termbody { padding: var(--space-4); }
+  .jii__cmdrow { display: flex; align-items: center; gap: var(--space-3); }
+  .jii__cmd {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    color: var(--c-text);
+    line-height: 1.6;
+    word-break: break-all;
+    flex: 1;
+  }
+  .jii__prompt { color: var(--tint); margin-right: 0.5ch; user-select: none; }
+  .jii__copy {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--c-muted);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line-2);
+    border-radius: calc(var(--radius) * 0.6);
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background var(--dur-micro) var(--ease-settle),
+      color var(--dur-micro) var(--ease-settle),
+      border-color var(--dur-micro) var(--ease-settle);
+  }
+  .jii__copy:hover {
+    background: color-mix(in srgb, var(--tint) 18%, var(--c-surface));
+    border-color: color-mix(in srgb, var(--tint) 45%, var(--c-line-2));
+    color: var(--c-text);
+  }
+  .jii__copy.is-copied {
+    color: var(--c-ok);
+    border-color: color-mix(in srgb, var(--c-ok) 55%, var(--c-line-2));
+  }
+  .jii__out {
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--c-muted);
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .jii__ok { color: var(--c-ok); }
+  .jii__dim { color: color-mix(in srgb, var(--c-muted) 70%, transparent); }
+
+  /* Feature cards */
+  .jii__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+  .jii__card {
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    background: var(--c-base);
+  }
+  .jii__num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--tint);
+  }
+  .jii__ct { font-size: var(--fs-h3, 1.1rem); margin: var(--space-2) 0; }
+  .jii__cd { color: var(--c-muted); font-size: var(--fs-small); }
+
+  /* Steps */
+  .jii__steps {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--maxw);
+    counter-reset: none;
+  }
+  .jii__step { display: flex; gap: var(--space-3); align-items: baseline; }
+  .jii__step-n {
+    flex-shrink: 0;
+    width: 1.9em;
+    height: 1.9em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tint) 16%, transparent);
+    color: var(--tint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+  }
+
+  /* Other ways */
+  .jii__ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+  .jii__way {
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    background: var(--c-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+  .jii__wt { font-size: var(--fs-h3, 1.1rem); }
+  .jii__wd { color: var(--c-muted); font-size: var(--fs-small); }
+  .jii__fallback {
+    display: block;
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--c-text);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: calc(var(--radius) * 0.6);
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-2);
+    word-break: break-all;
+  }
+  .jii__way .cta { margin-top: auto; }
+
+  /* FAQ */
+  .jii__faq { max-width: var(--maxw); display: grid; gap: var(--space-2); }
+  .jii__q {
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+    background: var(--c-base);
+  }
+  .jii__q summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  .jii__q summary::-webkit-details-marker { display: none; }
+  .jii__q summary::after { content: '+'; float: right; color: var(--tint); font-family: var(--font-mono); }
+  .jii__q[open] summary::after { content: '−'; }
+  .jii__q p { margin-top: var(--space-2); color: var(--c-muted); }
+
+  @media (max-width: 900px) {
+    .jii__installgrid { grid-template-columns: 1fr; gap: var(--space-4); }
+  }
+</style>

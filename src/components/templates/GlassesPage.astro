@@ -13,6 +13,7 @@ import { PHOTO_BY_KEY } from '../../lib/content';
 import { pageT } from '../../i18n/pages';
 import { t } from '../../i18n/ui';
 import PageHero from '../PageHero.astro';
+import PortfolioLink from '../PortfolioLink.astro';
 import ContactStrip from '../ContactStrip.astro';
 import GlassesViewer from '../GlassesViewer.astro';
 
@@ -255,6 +256,12 @@ const statusLabel = d.status === 'in-progress' ? t(locale, 'status.inProgress') 
     </section>
   )}
 </article>
+
+<section class="section">
+  <div class="container">
+    <PortfolioLink locale={locale} />
+  </div>
+</section>
 
 <ContactStrip locale={locale} />
 

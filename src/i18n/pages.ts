@@ -16,6 +16,7 @@ type PageKey =
   | 'glx.explore' | 'glx.exploreLead' | 'glx.explode' | 'glx.assemble' | 'glx.dragHint'
   | 'glx.partCamera' | 'glx.partBoard' | 'glx.partSpeaker' | 'glx.partBattery' | 'glx.partClip'
   | 'glx.viewerAlt'
+  | 'nav.about' | 'nav.portfolio' | 'nav.seeWork'
   | 'contact.heading' | 'placeholder';
 
 export const pages: Record<Locale, Record<PageKey, string>> = {
@@ -63,6 +64,9 @@ export const pages: Record<Locale, Record<PageKey, string>> = {
     'glx.partBattery': 'Батарея',
     'glx.partClip': 'Кронштейн на очки',
     'glx.viewerAlt': 'Модуль Sudonit на обычных очках: камера, плата ESP32-S3, динамик и батарея на 3D-печатном кронштейне.',
+    'nav.about': 'Обо мне',
+    'nav.portfolio': 'Портфолио',
+    'nav.seeWork': 'Смотреть мои работы',
     'contact.heading': 'Обсудим?',
     'placeholder': 'Скоро расскажу подробнее.',
   },
@@ -110,6 +114,9 @@ export const pages: Record<Locale, Record<PageKey, string>> = {
     'glx.partBattery': 'Battery',
     'glx.partClip': 'Clip-on bracket',
     'glx.viewerAlt': 'The Sudonit module on ordinary glasses: camera, ESP32-S3 board, speaker and battery on a 3D-printed bracket.',
+    'nav.about': 'About me',
+    'nav.portfolio': 'Portfolio',
+    'nav.seeWork': 'See my work',
     'contact.heading': "Let's talk?",
     'placeholder': 'More on this soon.',
   },
@@ -157,6 +164,9 @@ export const pages: Record<Locale, Record<PageKey, string>> = {
     'glx.partBattery': 'Batería',
     'glx.partClip': 'Soporte de pinza',
     'glx.viewerAlt': 'El módulo Sudonit sobre gafas normales: cámara, placa ESP32-S3, altavoz y batería en un soporte impreso en 3D.',
+    'nav.about': 'Sobre mí',
+    'nav.portfolio': 'Portafolio',
+    'nav.seeWork': 'Ver mi trabajo',
     'contact.heading': '¿Hablamos?',
     'placeholder': 'Pronto, más detalles.',
   },

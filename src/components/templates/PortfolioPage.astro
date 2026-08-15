@@ -1,0 +1,224 @@
+---
+/**
+ * PortfolioPage — an honest, growing shelf of real work. Reachable from the "me"
+ * card and the About page. Items that point somewhere are links; the rest (an
+ * example, a "coming soon") are plain cards. No inflated claims — labelled honest.
+ */
+import { type Locale, SITE } from '../../data/site';
+import { localePath } from '../../lib/paths';
+import { portfolioT, type PortfolioItem } from '../../i18n/about';
+import { contact } from '../../data/contact';
+import { whatsappLink } from '../../data/contact';
+import { t } from '../../i18n/ui';
+import PageHero from '../PageHero.astro';
+import PhotoFrame from '../PhotoFrame.astro';
+import ContactStrip from '../ContactStrip.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = portfolioT(locale);
+const accent = 'var(--c-build)';
+
+/** Resolve a portfolio item's destination + whether it opens in a new tab. */
+function resolve(item: PortfolioItem): { href?: string; external: boolean } {
+  switch (item.link) {
+    case 'glasses': return { href: localePath(locale, '/glasses'), external: false };
+    case 'creation': return { href: localePath(locale, '/creation'), external: false };
+    case 'home': return { href: localePath(locale, '/'), external: false };
+    case 'youtube': return { href: contact.youtube, external: true };
+    default: return { href: undefined, external: false };
+  }
+}
+---
+
+<PageHero
+  locale={locale}
+  eyebrow={c.eyebrow}
+  tint={accent}
+  name={c.title}
+  oneLine={c.lead}
+  photoId="__none__"
+  ratio="3 / 2"
+/>
+
+<section class="section">
+  <div class="container">
+    <div class="pf-grid" data-reveal-group>
+      {c.items.map((item) => {
+        const { href, external } = resolve(item);
+        const inner = (
+          <>
+            {item.photoId && (
+              <PhotoFrame id={item.photoId} ratio="3 / 2" tint={accent} alt={item.title} placeholder={false} />
+            )}
+            <div class="pf__body">
+              <span class="pf__tag">
+                {item.tag}
+                {item.status && <em class="pf__status"> · {item.status}</em>}
+              </span>
+              <h2 class="pf__title">{item.title}</h2>
+              <p class="pf__desc">{item.desc}</p>
+              {href && <span class="pf__arrow" aria-hidden="true">→</span>}
+            </div>
+          </>
+        );
+        return href ? (
+          <a
+            class="pf pf--link"
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {inner}
+          </a>
+        ) : (
+          <div class="pf">{inner}</div>
+        );
+      })}
+    </div>
+
+    <div class="pf-skills" data-reveal>
+      <h2 class="pf-skills__h">{c.skillsTitle}</h2>
+      <ul class="pf-skills__list" role="list">
+        {c.skills.map((s) => <li class="pf-skills__chip">{s}</li>)}
+      </ul>
+    </div>
+
+    <div class="pf-cta" data-reveal>
+      <div>
+        <h2 class="pf-cta__title">{c.ctaTitle}</h2>
+        <p class="pf-cta__lead">{c.ctaLead}</p>
+      </div>
+      <a class="cta cta--warm" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+        {t(locale, 'contact.whatsapp')} →
+      </a>
+    </div>
+
+    <a class="pf-back" href={localePath(locale, '/about')}>← {SITE.name}</a>
+  </div>
+</section>
+
+<ContactStrip locale={locale} />
+
+<style>
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  .pf {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    background: linear-gradient(180deg, var(--c-surface-2), var(--c-surface));
+    border: 1px solid var(--c-line);
+    border-top: 2px solid color-mix(in srgb, var(--c-build) 55%, var(--c-line));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+  .pf--link {
+    transition:
+      border-color var(--dur-micro) var(--ease-settle),
+      transform var(--dur-reveal) var(--ease-settle),
+      box-shadow var(--dur-reveal) var(--ease-settle);
+  }
+  .pf--link:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--c-build) 50%, var(--c-line));
+    box-shadow:
+      var(--shadow-lg),
+      0 24px 50px -30px color-mix(in srgb, var(--c-build) 70%, transparent);
+  }
+  .pf__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .pf__tag {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--c-build);
+  }
+  .pf__status {
+    color: var(--c-muted);
+    font-style: normal;
+  }
+  .pf__title {
+    font-size: var(--fs-h3);
+  }
+  .pf__desc {
+    color: var(--c-muted);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+  .pf__arrow {
+    margin-top: var(--space-1);
+    color: var(--c-build);
+    transition: transform var(--dur-micro) var(--ease-settle);
+  }
+  .pf--link:hover .pf__arrow { transform: translateX(4px); }
+
+  /* "What else I can do" — honest skills, so the page reads full even before
+     many finished works land. Real capabilities, not fabricated projects. */
+  .pf-skills {
+    margin-top: var(--space-7);
+  }
+  .pf-skills__h {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--space-4);
+  }
+  .pf-skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .pf-skills__chip {
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    color: var(--c-text);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+  }
+
+  .pf-cta {
+    margin-top: var(--space-7);
+    padding: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--c-light) 7%, var(--c-surface)), var(--c-surface));
+    border: 1px solid color-mix(in srgb, var(--c-light) 22%, var(--c-line));
+    border-radius: var(--radius-lg);
+  }
+  .pf-cta__title { font-size: var(--fs-h2); }
+  .pf-cta__lead {
+    margin-top: var(--space-2);
+    color: var(--c-muted);
+  }
+  .pf-back {
+    display: inline-block;
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+  .pf-back:hover { color: var(--c-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pf--link,
+    .pf__arrow { transition: none; }
+    .pf--link:hover { transform: none; }
+    .pf--link:hover .pf__arrow { transform: none; }
+  }
+  @media (max-width: 760px) {
+    .pf-grid { grid-template-columns: 1fr; }
+  }
+</style>

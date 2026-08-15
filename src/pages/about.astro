@@ -1,0 +1,13 @@
+---
+/** About — RU (served at "/about/"). Static, works without JS. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutPage from '../components/templates/AboutPage.astro';
+import { aboutT } from '../i18n/about';
+
+const locale = 'ru' as const;
+const c = aboutT(locale);
+---
+
+<BaseLayout locale={locale} title={c.eyebrow} description={c.lead}>
+  <AboutPage locale={locale} />
+</BaseLayout>

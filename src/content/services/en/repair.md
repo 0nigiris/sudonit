@@ -3,7 +3,7 @@ key: repair
 name: "Computer help"
 verb: fix
 oneLine: "Computers, phones, setup — I'll fix it, set it up, explain it."
-order: 1
+order: 3
 status: available
 pricing: tiers
 tiers:

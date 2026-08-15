@@ -7,22 +7,6 @@ order: 2
 status: available
 pricing: tiers
 tiers:
-  - group: "Languages"
-    name: "English — from zero to B1"
-    price: "€7/hour"
-    when:
-      - "You're starting from zero, or close to it"
-      - "You want to actually speak, not stay silent"
-      - "You need to catch up on school English"
-      - "You're preparing for a school-level exam"
-    what:
-      - "We go from simple, step by step"
-      - "We speak from the very first lesson"
-      - "Grammar through examples, no rote learning"
-      - "Exam prep, as long as it's within the level"
-    gives:
-      - { t: "You understand and speak", d: "At a real, everyday level" }
-      - { t: "Your own pace", d: "Toward your own goal" }
   - group: "School subjects"
     name: "Maths"
     price: "€7/hour"
@@ -106,7 +90,7 @@ tiers:
       - { t: "No fear of the computer", d: "You do what you need yourself" }
       - { t: "Peace of mind", d: "Someone to ask" }
 priceNote: "Any subject — €7/hour, online or in person in Alicante. One-off, to sort out a specific topic, or regular lessons as a course."
-problem: "Sometimes a subject 'just doesn't click' — not because it's hard, but because no one ever explained it in human terms. English, maths, physics, coding, Linux, AI — it all makes sense once it's shown simply and with examples."
+problem: "Sometimes a subject 'just doesn't click' — not because it's hard, but because no one ever explained it in human terms. Maths, physics, coding, Linux, AI — it all makes sense once it's shown simply and with examples."
 approach: "I don't make you cram — I help you understand how it works. I explain in plain words, and in technical topics we get hands-on right away: writing your first code, installing Linux, solving a problem together. That's what makes it stick. I take on what I'm sure of: fundamentals and starting from zero — that's exactly my thing."
 whatYouGet: "Understanding, not memorised formulas. We work at your pace and toward your goal — school, an exam, work, or simply 'I want to get it'. Any age, any level — from the first lesson to a confident foundation."
 howItWorks: "Online or in person in Alicante — whichever suits you. One-off, to work through a specific topic, or regular lessons as a course. Tell me what you'd like to work on, and we'll pick the format and get started."

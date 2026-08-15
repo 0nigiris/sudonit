@@ -1,7 +1,7 @@
 ---
 /**
  * HomePage — composes the single scroll story from the content model.
- * Order: Hero → About → Services → Trust → TechStrip → Projects → HowItWorks → FAQ → Contact.
+ * Order: Hero → About → Services → Trust → TechStrip → Projects → AboutCard → HowItWorks → FAQ → Contact.
  * Person-first: meet Alexander, then how he can help. Header/Footer/sticky bar
  * come from BaseLayout. Fully static — works with JavaScript disabled.
  */
@@ -12,6 +12,7 @@ import Services from './sections/Services.astro';
 import Trust from './sections/Trust.astro';
 import TechStrip from './sections/TechStrip.astro';
 import Projects from './sections/Projects.astro';
+import AboutCard from './sections/AboutCard.astro';
 import HowItWorks from './sections/HowItWorks.astro';
 import Faq from './sections/Faq.astro';
 import Contact from './sections/Contact.astro';
@@ -26,6 +27,7 @@ const { locale } = Astro.props;
 <Trust locale={locale} />
 <TechStrip locale={locale} />
 <Projects locale={locale} />
+<AboutCard locale={locale} />
 <HowItWorks locale={locale} />
 <Faq locale={locale} />
 <Contact locale={locale} />

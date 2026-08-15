@@ -6,7 +6,7 @@ oneLine: "Fotos, vídeo, webs y publicidad — creados con IA y montados a mano.
 order: 1
 status: available
 pricing: tiers
-gallery: ["gen1", "gen2", "gen3", "gen4", "gen5", "gen6"]
+gallery: ["gen1", "gen2", "gen3", "gen4"]
 tiers:
   - group: "Imágenes y fotos"
     name: "Fotos con IA, avatares, retratos"

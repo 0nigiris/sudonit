@@ -1,0 +1,84 @@
+---
+/**
+ * AboutCard — the "sixth card": a warm-lit invitation to meet the person behind
+ * the work. Not a service or project, so it's its own block (not a VerbCard):
+ * portrait + a line, then two doors — the full About page and the Portfolio.
+ * Container is NOT a single link (it holds two links), so no nested anchors.
+ */
+import { type Locale } from '../../data/site';
+import { localePath } from '../../lib/paths';
+import { homeT } from '../../i18n/home';
+import PhotoFrame from '../PhotoFrame.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<section class="section section--ruled" id="me">
+  <div class="container">
+    <div class="mecard" data-reveal>
+      <div class="mecard__photo">
+        <PhotoFrame id="a1" ratio="1 / 1" alt={homeT(locale, 'me.title')} placeholder={false} />
+      </div>
+      <div class="mecard__body">
+        <p class="eyebrow">{homeT(locale, 'me.eyebrow')}</p>
+        <h2 class="mecard__title">{homeT(locale, 'me.title')}</h2>
+        <p class="mecard__line">{homeT(locale, 'me.line')}</p>
+        <div class="mecard__actions">
+          <a class="cta cta--warm" href={localePath(locale, '/about')}>
+            {homeT(locale, 'me.about')} →
+          </a>
+          <a class="cta cta--ghost" href={localePath(locale, '/portfolio')}>
+            {homeT(locale, 'me.portfolio')} →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mecard {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: var(--space-6);
+    align-items: center;
+    padding: var(--space-5);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--c-light) 7%, var(--c-surface)), var(--c-surface));
+    border: 1px solid color-mix(in srgb, var(--c-light) 22%, var(--c-line));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .mecard__photo {
+    max-width: 320px;
+  }
+  .mecard__title {
+    font-size: var(--fs-h2);
+    margin-block: var(--space-3) var(--space-3);
+    max-width: 18ch;
+  }
+  .mecard__line {
+    max-width: var(--measure);
+    color: var(--c-muted);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+  .mecard__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  @media (max-width: 760px) {
+    .mecard {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    .mecard__photo {
+      max-width: 200px;
+    }
+  }
+</style>

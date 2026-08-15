@@ -11,6 +11,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicePage from '../components/templates/ServicePage.astro';
 import ProjectPage from '../components/templates/ProjectPage.astro';
 import GlassesPage from '../components/templates/GlassesPage.astro';
+import JiiPage from '../components/templates/JiiPage.astro';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const entries = [
@@ -36,6 +37,8 @@ const { entry, locale } = Astro.props as Props;
 const isService = entry.collection === 'services';
 // The Smart Glasses project gets its own rich, scroll-first template.
 const isGlasses = entry.collection === 'projects' && entry.data.key === 'glasses';
+// JII (the Linux installer) gets its own template with a real install/terminal set-piece.
+const isJii = entry.collection === 'projects' && entry.data.key === 'jii';
 ---
 
 <BaseLayout locale={locale} title={entry.data.name} description={entry.data.oneLine}>
@@ -44,6 +47,8 @@ const isGlasses = entry.collection === 'projects' && entry.data.key === 'glasses
       <ServicePage entry={entry as CollectionEntry<'services'>} locale={locale} />
     ) : isGlasses ? (
       <GlassesPage entry={entry as CollectionEntry<'projects'>} locale={locale} />
+    ) : isJii ? (
+      <JiiPage entry={entry as CollectionEntry<'projects'>} locale={locale} />
     ) : (
       <ProjectPage entry={entry as CollectionEntry<'projects'>} locale={locale} />
     )

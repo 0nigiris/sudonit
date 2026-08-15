@@ -16,13 +16,14 @@ type HomeKey =
   | 'services.eyebrow' | 'services.title' | 'services.note'
   | 'showcase.eyebrow' | 'showcase.title'
   | 'projects.eyebrow' | 'projects.title'
+  | 'me.eyebrow' | 'me.title' | 'me.line' | 'me.about' | 'me.portfolio'
   | 'contact.eyebrow' | 'contact.title' | 'contact.note' | 'contact.reply';
 
 export const home: Record<Locale, Record<HomeKey, string>> = {
   ru: {
     'hero.kicker': 'Аликанте · RU · EN · ES',
     'hero.name': 'Александр',
-    'hero.lead': 'Ремонтирую технику, преподаю языки и веду собственные проекты. Объясняю понятным языком и довожу до результата.',
+    'hero.lead': 'Ремонтирую технику, преподаю и веду собственные проекты. Объясняю понятным языком и довожу до результата.',
     'hero.trust': 'Сначала называю цену. Платите, когда всё работает.',
     'hero.ctaSecondary': 'Чем могу помочь',
     'hero.portraitAlt': 'Александр — портрет',
@@ -31,7 +32,7 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
     'about.thesis1': 'Разбираюсь, как это работает.',
     'about.thesis2': 'Ремонтирую, прежде чем выбросить.',
     'about.thesis3': 'Делаю полезное, а не эффектное.',
-    'about.body': 'Я Александр. Техника и языки — моя стихия: ремонтирую компьютеры и телефоны, настраиваю системы, преподаю английский так, чтобы он действительно стал понятен. Берусь только за то, в чём уверен, и честно говорю, если задача мне не по силам.',
+    'about.body': 'Я Александр. Техника — моя стихия: ремонтирую компьютеры и телефоны, настраиваю системы, объясняю сложное простым языком. Берусь только за то, в чём уверен, и честно говорю, если задача мне не по силам.',
     'about.guarantee': 'Без предоплаты и без сюрпризов в цене. Сначала разбираюсь и называю стоимость — вы платите, когда результат у вас на руках.',
     'trust.eyebrow': 'Доверие',
     'trust.title': 'На чём строится доверие',
@@ -49,6 +50,11 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
     'showcase.title': 'Над чем я работаю',
     'projects.eyebrow': 'Проекты',
     'projects.title': 'В разработке',
+    'me.eyebrow': 'Обо мне',
+    'me.title': 'Кто стоит за Sudonit',
+    'me.line': 'Из Аликанте, работаю на трёх языках. Разбираюсь, как устроены вещи, и берусь только за то, в чём уверен.',
+    'me.about': 'Подробнее обо мне',
+    'me.portfolio': 'Портфолио',
     'contact.eyebrow': 'Контакт',
     'contact.title': 'Расскажите о задаче.',
     'contact.note': 'WhatsApp — самый быстрый способ связаться.',
@@ -57,7 +63,7 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
   en: {
     'hero.kicker': 'Alicante · RU · EN · ES',
     'hero.name': 'Alexander',
-    'hero.lead': 'I repair tech, teach languages and run my own projects. Explained plainly, and taken all the way to done.',
+    'hero.lead': 'I repair tech, teach and run my own projects. Explained plainly, and taken all the way to done.',
     'hero.trust': 'I name the price first. You pay once it works.',
     'hero.ctaSecondary': 'How I can help',
     'hero.portraitAlt': 'Alexander — portrait',
@@ -66,7 +72,7 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
     'about.thesis1': 'I figure out how it works.',
     'about.thesis2': 'I repair before I replace.',
     'about.thesis3': 'I make things useful, not flashy.',
-    'about.body': "I'm Alexander. Tech and languages are my field: I repair computers and phones, set up systems, and teach English so it genuinely makes sense. I only take on what I'm sure of — and I'll say so plainly when something is beyond me.",
+    'about.body': "I'm Alexander. Tech is my field: I repair computers and phones, set up systems, and explain the complicated in plain terms. I only take on what I'm sure of — and I'll say so plainly when something is beyond me.",
     'about.guarantee': "No deposit, no surprises on price. I look into it first and quote you up front — you pay once the result is in your hands.",
     'trust.eyebrow': 'Trust',
     'trust.title': 'What trust is built on',
@@ -84,6 +90,11 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
     'showcase.title': "What I'm working on",
     'projects.eyebrow': 'In progress',
     'projects.title': "What I'm building",
+    'me.eyebrow': 'About me',
+    'me.title': 'Who is behind Sudonit',
+    'me.line': 'From Alicante, working in three languages. I figure out how things work and only take on what I’m sure of.',
+    'me.about': 'More about me',
+    'me.portfolio': 'Portfolio',
     'contact.eyebrow': 'Contact',
     'contact.title': 'Tell me what you need.',
     'contact.note': 'WhatsApp is the fastest way to reach me.',
@@ -92,7 +103,7 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
   es: {
     'hero.kicker': 'Alicante · RU · EN · ES',
     'hero.name': 'Alexander',
-    'hero.lead': 'Reparo tecnología, enseño idiomas y construyo mis propios proyectos. Te lo explico claro y lo llevo hasta el final.',
+    'hero.lead': 'Reparo tecnología, enseño y construyo mis propios proyectos. Te lo explico claro y lo llevo hasta el final.',
     'hero.trust': 'Primero te digo el precio. Pagas cuando funciona.',
     'hero.ctaSecondary': 'Cómo puedo ayudar',
     'hero.portraitAlt': 'Alexander — retrato',
@@ -101,7 +112,7 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
     'about.thesis1': 'Entiendo cómo funciona.',
     'about.thesis2': 'Reparo antes de sustituir.',
     'about.thesis3': 'Hago cosas útiles, no llamativas.',
-    'about.body': 'Soy Alexander. La tecnología y los idiomas son mi terreno: reparo ordenadores y móviles, configuro sistemas y enseño inglés de forma que de verdad se entienda. Solo acepto lo que domino, y te lo digo claro si algo se me escapa.',
+    'about.body': 'Soy Alexander. La tecnología es mi terreno: reparo ordenadores y móviles, configuro sistemas y explico lo complicado de forma sencilla. Solo acepto lo que domino, y te lo digo claro si algo se me escapa.',
     'about.guarantee': 'Sin anticipo y sin sorpresas en el precio. Primero lo analizo y te doy el presupuesto — pagas cuando tienes el resultado.',
     'trust.eyebrow': 'Confianza',
     'trust.title': 'En qué se basa la confianza',
@@ -119,6 +130,11 @@ export const home: Record<Locale, Record<HomeKey, string>> = {
     'showcase.title': 'En lo que trabajo',
     'projects.eyebrow': 'En desarrollo',
     'projects.title': 'Lo que estoy construyendo',
+    'me.eyebrow': 'Sobre mí',
+    'me.title': 'Quién está detrás de Sudonit',
+    'me.line': 'De Alicante, trabajo en tres idiomas. Entiendo cómo funcionan las cosas y solo acepto lo que domino.',
+    'me.about': 'Más sobre mí',
+    'me.portfolio': 'Portafolio',
     'contact.eyebrow': 'Contacto',
     'contact.title': 'Cuéntame qué necesitas.',
     'contact.note': 'WhatsApp es la forma más rápida de contactarme.',

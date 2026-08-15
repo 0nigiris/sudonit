@@ -1,0 +1,154 @@
+---
+/**
+ * AboutPage — the person behind the work. Reachable from the homepage "me" card.
+ * Deliberately not a biography: who I am, how I work, why I can be trusted, what
+ * I can do — then a door to the portfolio. Static, content-first.
+ */
+import { type Locale } from '../../data/site';
+import { localePath } from '../../lib/paths';
+import { aboutT } from '../../i18n/about';
+import PageHero from '../PageHero.astro';
+import ContactStrip from '../ContactStrip.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = aboutT(locale);
+const accent = 'var(--c-light)';
+---
+
+<PageHero
+  locale={locale}
+  eyebrow={c.eyebrow}
+  tint={accent}
+  name={c.title}
+  oneLine={c.lead}
+  photoId="a1"
+  ratio="4 / 5"
+/>
+
+<section class="section">
+  <div class="container">
+    <div class="about-intro" data-reveal>
+      {c.intro.map((p) => <p>{p}</p>)}
+    </div>
+
+    <div class="about-block" style={`--tint:${accent}`} data-reveal-group>
+      <h2 class="about-block__h">{c.valuesTitle}</h2>
+      <div class="pointgrid">
+        {c.values.map((v) => (
+          <div class="point">
+            <span class="point__t">{v.t}</span>
+            <span class="point__d">{v.d}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="about-block" style={`--tint:${accent}`} data-reveal-group>
+      <h2 class="about-block__h">{c.canTitle}</h2>
+      <div class="pointgrid pointgrid--4">
+        {c.can.map((v) => (
+          <div class="point">
+            <span class="point__t">{v.t}</span>
+            <span class="point__d">{v.d}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="about-port" style={`--tint:${accent}`} data-reveal>
+      <div class="about-port__text">
+        <h2 class="about-block__h">{c.portfolioTitle}</h2>
+        <p class="about-port__lead">{c.portfolioLead}</p>
+      </div>
+      <a class="cta cta--warm" href={localePath(locale, '/portfolio')}>
+        {c.portfolioCta} →
+      </a>
+    </div>
+  </div>
+</section>
+
+<ContactStrip locale={locale} />
+
+<style>
+  .about-intro {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+  .about-intro p {
+    color: var(--c-text);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+  .about-block {
+    margin-top: var(--space-7);
+  }
+  .about-block__h {
+    font-size: var(--fs-h2);
+    margin-bottom: var(--space-4);
+  }
+  .pointgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+  .pointgrid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .point {
+    padding: var(--space-4);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-top: 2px solid color-mix(in srgb, var(--tint) 55%, var(--c-line));
+    border-radius: var(--radius);
+  }
+  .point__t {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-lead);
+    margin-bottom: var(--space-2);
+  }
+  .point__d {
+    display: block;
+    color: var(--c-muted);
+    font-size: var(--fs-small);
+    line-height: var(--lh-body);
+  }
+
+  /* Portfolio door — a warm-lit invitation, not a hard sell. */
+  .about-port {
+    margin-top: var(--space-7);
+    padding: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--c-light) 7%, var(--c-surface)), var(--c-surface));
+    border: 1px solid color-mix(in srgb, var(--c-light) 22%, var(--c-line));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .about-port__lead {
+    margin-top: var(--space-2);
+    color: var(--c-muted);
+    max-width: 42ch;
+  }
+
+  @media (max-width: 860px) {
+    .pointgrid,
+    .pointgrid--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .pointgrid,
+    .pointgrid--4 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

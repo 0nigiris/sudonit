@@ -6,7 +6,7 @@ oneLine: "Photos, video, websites and ads — made with AI and edited by hand."
 order: 1
 status: available
 pricing: tiers
-gallery: ["gen1", "gen2", "gen3", "gen4", "gen5", "gen6"]
+gallery: ["gen1", "gen2", "gen3", "gen4"]
 tiers:
   - group: "Images & photos"
     name: "AI photos, avatars, portraits"

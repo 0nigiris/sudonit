@@ -27,7 +27,13 @@ const { verb, name, oneLine, href, photoId, statusLabel, cta, tone = 'warm' } = 
 <a class={`vcard vcard--${tone}`} href={href} style={`--tint:${tint(verb)}`}>
   {/* The verb ghosted large — identity, not noise (aria-hidden, decorative). */}
   <span class="vcard__ghost" aria-hidden="true">{VERB_META[verb].label}</span>
-  {photoId && <PhotoFrame id={photoId} ratio="3 / 2" tint={tint(verb)} alt={name} placeholder={false} />}
+  {/* A caller can supply a bespoke visual (e.g. JII's terminal) via the `visual`
+      slot; otherwise fall back to the photo frame when a photoId is given. */}
+  {Astro.slots.has('visual') ? (
+    <div class="vcard__visual"><slot name="visual" /></div>
+  ) : (
+    photoId && <PhotoFrame id={photoId} ratio="3 / 2" tint={tint(verb)} alt={name} placeholder={false} />
+  )}
   <div class="vcard__body">
     <span class="vcard__verb">
       {VERB_META[verb].label}

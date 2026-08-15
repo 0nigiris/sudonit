@@ -3,7 +3,7 @@ key: repair
 name: "Компьютерная помощь"
 verb: fix
 oneLine: "Компьютеры, телефоны, настройка — отремонтирую, настрою, объясню."
-order: 1
+order: 3
 status: available
 pricing: tiers
 tiers:

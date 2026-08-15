@@ -1,0 +1,13 @@
+---
+/** Portfolio — EN (served at "/en/portfolio/"). Static, works without JS. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioPage from '../../components/templates/PortfolioPage.astro';
+import { portfolioT } from '../../i18n/about';
+
+const locale = 'en' as const;
+const c = portfolioT(locale);
+---
+
+<BaseLayout locale={locale} title={c.eyebrow} description={c.lead}>
+  <PortfolioPage locale={locale} />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+/**
+ * BottomPhoto — an optional, drop-in photo slot at the foot of every page.
+ *
+ * Each page gets its own id derived from its path (`extra-<page>`), so you can
+ * add a separate photo per page just by dropping a file into
+ * `src/assets/photos/extra-<page>.{jpg,png,webp,avif}`:
+ *   /            -> extra-home.*
+ *   /about       -> extra-about.*
+ *   /portfolio   -> extra-portfolio.*
+ *   /english     -> extra-english.*   (glasses, creation, repair, tutoring…)
+ *
+ * Until that file exists this renders NOTHING — no empty frame ever shows to a
+ * visitor. The photo is shared across the three locales of the same page.
+ */
+import type { ImageMetadata } from 'astro:assets';
+import { barePath } from '../lib/paths';
+import PhotoFrame from './PhotoFrame.astro';
+
+const bare = barePath(Astro.url.pathname);
+const slug = bare === '/' ? 'home' : bare.replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home';
+const id = `extra-${slug}`;
+
+// Mirror PhotoFrame's detection so the whole section only renders once a real
+// photo is dropped in (no empty section, no stray padding).
+const modules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/photos/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const has = Object.keys(modules).some(
+  (p) => p.split('/').pop()!.replace(/\.[^.]+$/, '').toLowerCase() === id,
+);
+---
+
+{
+  has && (
+    <section class="section extra-photo" aria-label="Photo" data-reveal>
+      <div class="container extra-photo__wrap">
+        <PhotoFrame id={id} ratio="3 / 2" placeholder={false} />
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .extra-photo__wrap {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+</style>

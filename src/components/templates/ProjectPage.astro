@@ -11,6 +11,7 @@ import { PHOTO_BY_KEY } from '../../lib/content';
 import { pageT } from '../../i18n/pages';
 import { t } from '../../i18n/ui';
 import PageHero from '../PageHero.astro';
+import PortfolioLink from '../PortfolioLink.astro';
 import ContactStrip from '../ContactStrip.astro';
 
 interface Props {
@@ -70,6 +71,8 @@ const statusLabel = status === 'in-progress' ? t(locale, 'status.inProgress') : 
         </a>
       </div>
     )}
+
+    <PortfolioLink locale={locale} />
   </div>
 </section>
 

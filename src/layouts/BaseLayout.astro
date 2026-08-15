@@ -8,6 +8,7 @@ import { type Locale, SITE, LOCALES, DEFAULT_LOCALE } from '../data/site';
 import { localePath, barePath } from '../lib/paths';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BottomPhoto from '../components/BottomPhoto.astro';
 import MobileStickyBar from '../components/MobileStickyBar.astro';
 import Starfield from '../components/Starfield.astro';
 
@@ -89,6 +90,7 @@ const xDefault = noindex ? undefined : abs(localePath(DEFAULT_LOCALE, bare));
     <Header locale={locale} />
     <main id="main">
       <slot />
+      <BottomPhoto />
     </main>
     <Footer locale={locale} />
     <MobileStickyBar locale={locale} />

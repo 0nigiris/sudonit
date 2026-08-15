@@ -14,6 +14,7 @@ import { t } from '../../i18n/ui';
 import { whatsappLink } from '../../data/contact';
 import PageHero from '../PageHero.astro';
 import PhotoFrame from '../PhotoFrame.astro';
+import PortfolioLink from '../PortfolioLink.astro';
 import ContactStrip from '../ContactStrip.astro';
 
 interface Props {
@@ -150,6 +151,8 @@ const hasExpandable = pricing === 'tiers' && !!tiers?.some(isExpandable);
         {pricing === 'tiers' ? t(locale, 'contact.whatsapp') : pageT(locale, 'svc.requestQuote')} →
       </a>
     </div>
+
+    <PortfolioLink locale={locale} />
   </div>
 </section>
 

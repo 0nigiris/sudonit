@@ -5,6 +5,8 @@
 import { type Locale } from '../data/site';
 import { SITE } from '../data/site';
 import { contact } from '../data/contact';
+import { localePath } from '../lib/paths';
+import { pageT } from '../i18n/pages';
 import LanguageSwitch from './LanguageSwitch.astro';
 
 interface Props {
@@ -22,6 +24,8 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__links">
+      <a href={localePath(locale, '/about')}>{pageT(locale, 'nav.about')}</a>
+      <a href={localePath(locale, '/portfolio')}>{pageT(locale, 'nav.portfolio')}</a>
       <a href={contact.youtube} target="_blank" rel="noopener noreferrer">@{SITE.youtubeHandle}</a>
       {/* onigiri — a tiny presence, not a mascot */}
       <span class="footer__cat" title="onigiri" aria-hidden="true">🐱</span>
