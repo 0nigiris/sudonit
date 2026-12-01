@@ -1,0 +1,12 @@
+---
+import { PROJECTS, path, tr } from '../data/site';
+import { UI } from '../data/ui';
+import { JD, M } from '../data/more';
+const { locale } = Astro.props; const t = tr(locale); const jd = PROJECTS.find((x) => x.key === 'justday')!;
+---
+<section class="wrap jdg" data-see data-isl="JustDay"><div class="stack"><h2 class="in">{t(M.jdH)}</h2><p class="lead in">{t(M.jdD)}</p><a class="txt in" href={path(locale, 'justday')}>{t(UI.more)}</a></div>
+<div class="desk"><img src="/img/jd-wall.webp" alt="" width="1600" height="760" loading="lazy" decoding="async" />
+<fieldset><legend class="vh">JustDay</legend><div class="isle glass">{JD.map((x, i) => <div class={`say s${i}`}><b>{t(x.a)}</b><span>{t(x.n)}</span><u class={x.k} aria-hidden="true">{x.k === 'menu' ? <><i></i><i></i><i></i><i></i></> : <i></i>}</u></div>)}</div>
+<div class="chips">{JD.map((x, i) => <label class="glass"><input type="radio" name="jd" class={`r${i}`} checked={!i} />{t(x.q)}</label>)}</div></fieldset>
+</div><p class="sec sm">{t(M.jdTry)} {t(M.jdWall)}</p>
+<ul class="facts">{jd.facts.slice(0, 3).map((f) => <li><h3>{t(f.t)}</h3><p>{t(f.d)}</p></li>)}</ul></section>

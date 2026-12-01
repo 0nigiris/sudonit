@@ -1,0 +1,16 @@
+---
+import { tr } from '../data/site';
+import { UI } from '../data/ui';
+const { k, locale } = Astro.props; const t = tr(locale);
+const src = [['DNF', 96, 3], ['Flatpak', 74, 1], ['COPR', 61, -2], ['GitHub Releases', 52, 1], ['Homebrew', 40, -3]] as const;
+const apps = ['Aurora', 'Calendar', 'Camera', 'Clock', 'Files', 'Gallery', 'Jancher', 'Maps', 'Messages', 'Music', 'Notes', 'Phone', 'Settings', 'Signal', 'Telegram', 'Weather'];
+---
+<div class="demo in">
+{k === 'jii' && <div class="d-jii" style="width:100%;display:grid"><p><b>{t(UI.jiiQ)}</b></p><ol>{src.map(([n, s, d]) => <li style={`--s:${s}%;--d:${d}`}><span>{n}</span><u></u></li>)}</ol><p>{t(UI.jiiA)}</p></div>}
+{k === 'filin' && <>
+<button class="d-fil" type="button" aria-pressed="false" aria-label={t(UI.filTouch)} data-off={t(UI.filTouch)} data-on={t(UI.filAgain)}><span class="doc"><i></i><i></i><i></i><i></i></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{t(UI.filLock)}</span></button>
+<div class="shots" aria-hidden="true">{[0, 1, 2, 3].map(() => <i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg></i>)}</div>
+<p class="d-hint" aria-live="polite">{t(UI.filTouch)}</p></>}
+{k === 'jancher' && <div class="d-jan"><div><ul aria-hidden="true">{apps.map((a) => <li>{a}</li>)}</ul><input type="range" min="0" max={apps.length - 1} value="4" step="1" aria-label={t(UI.janSearch)} /></div></div>}
+{k === 'allo' && <div class="d-allo" style="display:grid;width:100%"><p class="w" lang="ru">{t(UI.alloWord)}</p><label>{t(UI.alloW)}<input type="range" min="100" max="900" value="500" /></label><label>{t(UI.alloR)}<input type="range" min="0" max="100" value="0" /></label></div>}
+</div>

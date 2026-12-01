@@ -1,56 +1,99 @@
 ---
-/**
- * Dedicated pages: /repair /tutoring /glasses /english (+ /en/… /es/…).
- * Generated from the content collections — one real page per item per locale.
- * Services -> ServicePage template, Projects -> ProjectPage template.
- */
-import type { GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { DEFAULT_LOCALE, type Locale } from '../data/site';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServicePage from '../components/templates/ServicePage.astro';
-import ProjectPage from '../components/templates/ProjectPage.astro';
-import GlassesPage from '../components/templates/GlassesPage.astro';
-import JiiPage from '../components/templates/JiiPage.astro';
-
-export const getStaticPaths: GetStaticPaths = async () => {
-  const entries = [
-    ...(await getCollection('services')),
-    ...(await getCollection('projects')),
-  ];
-  // Invariant: keys are unique across services + projects (repair/tutoring vs
-  // glasses/english). Two entries sharing a key would collide into one route.
-  return entries.map((entry) => {
-    // id is "<locale>/<key>"; keep the tail intact so nested keys never truncate.
-    const [loc, ...rest] = entry.id.split('/');
-    const key = rest.join('/');
-    const slug = loc === DEFAULT_LOCALE ? key : `${loc}/${key}`;
-    return { params: { slug }, props: { entry, locale: loc as Locale } };
-  });
-};
-
-type Props = {
-  entry: CollectionEntry<'services'> | CollectionEntry<'projects'>;
-  locale: Locale;
-};
-const { entry, locale } = Astro.props as Props;
-const isService = entry.collection === 'services';
-// The Smart Glasses project gets its own rich, scroll-first template.
-const isGlasses = entry.collection === 'projects' && entry.data.key === 'glasses';
-// JII (the Linux installer) gets its own template with a real install/terminal set-piece.
-const isJii = entry.collection === 'projects' && entry.data.key === 'jii';
+import Base from '../layouts/Base.astro';
+import Laptop from '../components/Laptop.astro';
+import Photo from '../components/Photo.astro';
+import Prices from '../components/Prices.astro';
+import Demo from '../components/Demo.astro';
+import Steps from '../components/Steps.astro';
+import Cases from '../components/Cases.astro';
+import Faq from '../components/Faq.astro';
+import JdGlass from '../components/JdGlass.astro';
+import { ACTIVE, AGE, EMAIL, LOCALES, MAIL, PROJECTS, SERVICES, gh, path, tr, wa, type Locale } from '../data/site';
+import { LEGAL, UI } from '../data/ui';
+import { M } from '../data/more';
+export function getStaticPaths() {
+  const pages = ['', 'about', 'privacy', 'terms', ...SERVICES.map((s) => s.key), ...PROJECTS.map((p) => p.key)];
+  return LOCALES.flatMap((locale) => pages.map((page) => ({ params: { slug: [locale === 'ru' ? '' : locale, page].filter(Boolean).join('/') || undefined }, props: { locale, page } })));
+}
+const { locale, page } = Astro.props as { locale: Locale; page: string };
+const t = tr(locale), L = (p: string) => path(locale, p);
+const s = SERVICES.find((x) => x.key === page), p = PROJECTS.find((x) => x.key === page);
+const jl = locale === 'ru' ? 'ru' : 'en', jd = (n: string) => `/img/jd-${n}-${jl}.webp`;
+const price = (x: (typeof SERVICES)[0]) => (x.unit === 'hour' ? `${x.min} € ${t(UI.hour)}` : `${t(UI.from)} ${x.min} €`);
+const ask = (n: string) => t(UI.askAbout) + n;
+const S = (k: string) => SERVICES.find((x) => x.key === k)!;
+const item = (x: (typeof SERVICES)[0], n: string) => x.groups.flatMap((g) => g.items).find((i) => i.n[0].startsWith(n))!;
+// Порядок подписей совпадает с точками .an на слоях в Laptop.astro
+const steps = [
+  { h: UI.lScreen, d: UI.dScreen, s: S('creation'), items: ['Баннер', 'Монтаж', 'Простой сайт'] },
+  { h: UI.lKey, d: UI.dKey, s: S('tutoring'), items: ['Математика', 'Физика', 'Программирование', 'Linux'] },
+  { h: UI.lBoard, d: UI.dBoard, s: S('repair'), items: ['Почистить от пыли', 'Ускорить медленный', 'Поставить быстрый диск', 'Восстановить разъём'] },
+];
+const asks = [[UI.q1, UI.q1d], [UI.q2, UI.jd2d], [UI.q3, UI.jd3d]] as const;
+const legal = page === 'privacy' || page === 'terms' ? LEGAL[page] : null;
+const withMail = (x: string) => x.replaceAll('{mail}', `<a href="${MAIL}">${EMAIL}</a>`);
+const focus: Record<string, string> = { repair: 'pcb', tutoring: 'key', creation: 'scr' };
+const photoAlt: Record<string, string> = { repair: t(S('repair').short), tutoring: t(S('tutoring').short), creation: t(S('creation').short) };
+const meta = s ? { title: t(s.name), desc: t(s.lead), label: t(s.name), note: price(s), ask: ask(t(s.name)) }
+  : p ? { title: p.name, desc: t(p.lead), label: p.name, note: '', noindex: p.stopped }
+  : legal ? { title: t(UI[page as 'privacy']), desc: t(legal[0].d).replace('{mail}', EMAIL), label: t(UI[page as 'privacy']) }
+  : page === 'about' ? { title: t(UI.about), desc: t(UI.about1), label: t(UI.about) } : { desc: t(UI.introStatic) };
+// Фото встают сами, как только файл появится в src/assets/photos
+const slot: Record<string, string[]> = { repair: ['', 'phones', 'files'], tutoring: ['', 'code'], creation: ['', 'video', 'web'] };
+const hasSamples = Object.keys(import.meta.glob('/src/assets/photos/sample1.*')).length > 0;
+const tick = 'M3 9.5l4 4 8-9';
 ---
+<Base locale={locale} page={page} {...meta}>
+{page === '' && <>
+<section class="scene" data-isl="Sudonit"><div class="pin"><div class="static-in wrap">
+<div class="t hero on"><h1>{t(UI.h1)}</h1><p class="lead"><span class="live-only">{t(UI.intro)}</span><span class="static-only">{t(UI.introStatic)}</span></p></div>
+<div class="card">
+{steps.map((x) => <div class="t" data-l={t(x.s.name)} data-n={price(x.s)} data-w={wa(ask(t(x.s.name)))}><h2>{t(x.h)}</h2><p>{t(x.d)}</p><a class="txt" href={L(x.s.key)}>{t(UI.prices)}</a></div>)}
+<div class="t" data-l={t(UI.soft)}><h2>{t(UI.lDrive)}</h2><p>{t(UI.dDrive)}</p><a class="txt" href="#projects">{t(UI.projects)}</a></div>
+<div class="t jd" data-l="JustDay" data-n="0.9.0"><h2>{t(UI.jd1)}</h2><p class="ans" aria-live="polite">{t(UI.jd1d)}</p><div class="asks">{asks.map(([q, d], i) => <button type="button" data-d={t(d)} data-i={i}>{t(q)}</button>)}</div><a class="txt" href={L('justday')}>{t(UI.more)}</a></div>
+<div class="tabs" role="group" aria-label={t(UI.parts)}>{[UI.tScreen, UI.tKey, UI.tBoard, UI.tDrive, UI.jd1].map((x) => <button type="button">{t(x)}</button>)}</div>
+</div></div>
+<Laptop shots={[jd('music'), jd('answer'), jd('menu')]} />
+<svg class="wires" aria-hidden="true"></svg>
+{steps.map((x) => <div class="calls num">{x.items.map((n) => { const it = item(x.s, n); return <a href={wa(ask(t(it.n)))}><span>{t(it.n)}</span><b>{x.s.unit === 'hour' ? `${it.p} € ${t(UI.hour)}` : `${t(UI.from)} ${it.p} €`}</b></a>; })}</div>)}
+<div class="calls">{ACTIVE.filter((x) => x.key !== 'justday').map((x) => <a href={L(x.key)}><span>{x.name}</span><b>{t(x.kind)}</b></a>)}</div>
+<p class="wl">{t(UI.wall)}</p>
+</div></section>
+<Steps locale={locale} />
+<Cases locale={locale} />
+<section class="band tight" id="services"><div class="wrap"><div class="stack" data-see data-isl={t(UI.services)}><h2 class="in">{t(UI.help)}</h2><p class="lead in">{t(UI.rowHint)}</p></div>
+<div class="acc">{SERVICES.map((x, i) => <details name="svc" open={i === 0} data-isl={t(x.name)} data-note={price(x)} data-wa={wa(ask(t(x.name)))}><summary><h3>{t(x.name)}</h3><span class="num">{price(x)}</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" /><path d="M9 3v12" /></svg></summary><div class="acc-in"><div class="stack"><p class="lead">{t(x.lead)}</p><a class="btn q" href={L(x.key)}>{t(UI.prices)}</a><Photo name={x.key} alt={photoAlt[x.key]} locale={locale} /></div><Prices items={x.groups.flatMap((g) => g.items.slice(0, x.key === 'tutoring' ? 4 : 2)).slice(0, 7)} s={x} locale={locale} /></div></details>)}</div>
+</div></section>
+<JdGlass locale={locale} />
+<section class="band tight" id="projects"><div class="wrap"><div class="stack" data-see data-isl={t(UI.soft)}><h2 class="in">{t(UI.soft)}</h2><p class="lead in">{t(UI.softLead)}</p></div>
+<div class="deck">{ACTIVE.filter((x) => x.key !== 'justday').map((x) => <article class="prj" data-see data-isl={x.name}><div class="stack"><h3>{x.name}</h3><p class="lead">{t(x.lead)}</p><p class="sec sm">{t(x.meta)}</p><a class="btn q" href={L(x.key)}>{t(UI.more)}</a></div><Demo k={x.key} locale={locale} /></article>)}</div>
+</div></section>
+<Faq locale={locale} k="home" />
+<section class="band tight" data-see data-isl={t(UI.about)}><div class="wrap phero" style="padding:0;min-height:0"><div class="stack"><h2 class="in">{t(UI.aboutH)}</h2>{AGE && <p class="lead num in">{t(UI.age).replace('{n}', String(AGE))}</p>}<p class="lead in">{t(UI.about1)}</p><a class="txt in" href={L('about')}>{t(UI.about)}</a></div><Photo name="portrait" alt={t(UI.aboutH)} locale={locale} /></div></section>
+<div class="wrap" data-see><Photo name="bench" alt="" locale={locale} /></div>
+</>}
 
-<BaseLayout locale={locale} title={entry.data.name} description={entry.data.oneLine}>
-  {
-    isService ? (
-      <ServicePage entry={entry as CollectionEntry<'services'>} locale={locale} />
-    ) : isGlasses ? (
-      <GlassesPage entry={entry as CollectionEntry<'projects'>} locale={locale} />
-    ) : isJii ? (
-      <JiiPage entry={entry as CollectionEntry<'projects'>} locale={locale} />
-    ) : (
-      <ProjectPage entry={entry as CollectionEntry<'projects'>} locale={locale} />
-    )
-  }
-</BaseLayout>
+{s && <>
+<section class="wrap phero"><div class="stack"><h1>{t(s.name)}</h1><p class="lead">{t(s.lead)}</p><div class="row"><a class="btn" href={wa(ask(t(s.name)))}>{t(UI.writeWa)}</a><a class="btn q" href="#prices">{t(UI.prices)}</a></div></div><Laptop focus={focus[s.key]} shots={[jd('music')]} /></section>
+<section class="wrap svc band tight" id="prices" data-see><div class="stack"><h2 class="in">{t(UI.prices)}</h2><p class="lead in">{t(UI.approx)}</p><ul class="notes in">{s.notes.map((n) => <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d={tick} /></svg>{t(n)}</li>)}</ul><Photo name={s.key} alt={photoAlt[s.key]} locale={locale} /></div>
+<div class="groups">{s.groups.map((g, i) => <div><h2>{t(g.t)}</h2><Prices items={g.items} s={s} locale={locale} />{slot[s.key]?.[i] && <Photo name={slot[s.key][i]} alt={t(g.t)} locale={locale} />}</div>)}<p class="sec sm" style="margin:0 20px">{t(UI.rowHint)}</p></div></section>
+{s.key === 'creation' && hasSamples && <section class="wrap samples" data-see><div class="stack"><h2 class="in">{t(M.samples)}</h2><p class="lead in">{t(M.samplesD)}</p></div>{[1, 2, 3, 4].map((n) => <Photo name={`sample${n}`} alt={`${t(M.samples)} ${n}`} locale={locale} />)}</section>}
+{s.key === 'repair' && <Steps locale={locale} />}
+<Faq locale={locale} k={s.key} />
+</>}
+
+{p && <div class="wrap page">
+<header class="stack" style="margin-bottom:72px"><h1>{p.name}</h1><p class="lead">{t(p.lead)}</p><p class="sec sm">{t(p.meta)}</p>{p.note && <p class="stop">{t(p.note)}</p>}<div class="row"><a class="btn" href={gh(p.repo)} rel="noopener">{t(UI.github)}</a></div>{p.install && <div class="code"><code tabindex="0">{p.install}</code><button class="btn q copy" type="button" data-ok={t(UI.copied)}>{t(UI.copy)}</button></div>}</header>
+{p.key === 'justday' && <div class="wall" style="margin-bottom:96px"><img class="shot a" src={jd('music')} srcset={`${jd('music').replace('.webp', '-s.webp')} 960w, ${jd('music')} 1920w`} sizes="(max-width:1250px) 100vw, 1200px" alt={t(UI.altMusic)} width="1920" height="1080" /><img class="shot b" src={jd('answer').replace('.webp', '-s.webp')} srcset={`${jd('answer').replace('.webp', '-s.webp')} 960w, ${jd('answer')} 1920w`} sizes="(max-width:900px) 100vw, 600px" alt={t(UI.altAnswer)} width="1920" height="1080" loading="lazy" /><img class="shot b" src={jd('settings').replace('.webp', '-s.webp')} srcset={`${jd('settings').replace('.webp', '-s.webp')} 960w, ${jd('settings')} 1920w`} sizes="(max-width:900px) 100vw, 600px" alt={t(UI.altSettings)} width="1920" height="1080" loading="lazy" /></div>}
+{!p.stopped && p.key !== 'justday' && <div data-see style="margin-bottom:96px"><Demo k={p.key} locale={locale} /><p class="sec sm" style="margin-top:12px">{t(UI.demo)}</p></div>}
+<ul class="facts">{p.facts.map((f) => <li><h3>{t(f.t)}</h3><p>{t(f.d)}</p></li>)}</ul>
+{p.key === 'justday' && <div class="phones" style="margin:96px auto 0"><img src="/img/phone-justday.webp" alt={t(UI.altPhone)} loading="lazy" /><img src="/img/phone-deck.webp" alt={t(UI.altPhone)} loading="lazy" /></div>}
+{p.need && <div class="stack" style="margin-top:96px;gap:12px"><h2 style="font-size:28px">{t(UI.need)}</h2><p class="lead">{t(p.need)}</p></div>}
+{p.key === 'justday' && <p class="sec sm" style="margin-top:48px">{t(UI.wall)}</p>}
+</div>}
+
+{page === 'about' && <div class="wrap page"><div class="phero" style="padding:0 0 96px;min-height:0"><div class="stack"><h1>{t(UI.aboutH)}</h1>{AGE && <p class="lead num">{t(UI.age).replace('{n}', String(AGE))}</p>}<p class="lead">{t(UI.about1)}</p><p class="lead">{t(UI.about2)}</p></div><div data-see><Photo name="portrait" alt={t(UI.aboutH)} locale={locale} eager /></div></div>
+<h2 style="margin-bottom:40px">{t(UI.how)}</h2><ul class="facts">{([['w1', 'w1d'], ['w2', 'w2d'], ['w3', 'w3d'], ['w4', 'w4d']] as const).map(([a, b]) => <li><h3>{t(UI[a])}</h3><p>{t(UI[b])}</p></li>)}</ul></div>}
+
+{legal && <div class="wrap page"><header class="stack" style="margin-bottom:56px"><h1>{t(UI[page as 'privacy'])}</h1><p class="sec">{t(UI.updated)}</p></header><div class="prose">{legal.map((x) => <section><h2>{t(x.t)}</h2><p set:html={withMail(t(x.d))} /></section>)}</div></div>}
+</Base>

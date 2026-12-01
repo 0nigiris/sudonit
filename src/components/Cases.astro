@@ -1,0 +1,15 @@
+---
+// Выбор живёт на радиокнопках: работает без JS и с клавиатуры
+import { SERVICES, path, tr, wa } from '../data/site';
+import { UI } from '../data/ui';
+import { CASES, M } from '../data/more';
+const { locale } = Astro.props; const t = tr(locale);
+const list = CASES.map((c) => { const s = SERVICES.find((x) => x.key === c.s)!, it = s.groups.flatMap((g) => g.items).find((i) => i.n[0].startsWith(c.item))!; return { c, it, p: s.unit === 'hour' ? `${it.p} € ${t(UI.hour)}` : `${t(UI.from)} ${it.p} €` }; });
+---
+<section class="wrap cases" data-see data-isl={t(M.pickH)}>
+<div class="stack"><h2 class="in">{t(M.pickH)}</h2><p class="lead in">{t(M.pickD)}</p></div>
+<fieldset><legend class="vh">{t(M.pickH)}</legend>
+{list.map(({ c, it, p }, i) => <div class="case"><input type="radio" name="case" id={`c${i}`} checked={i === 1} /><label for={`c${i}`}>{t(c.t)}</label>
+<div class="res"><p class="pr num">{p}</p><h3>{t(it.n)}</h3><p>{t(c.d)}</p><div class="row"><a class="btn" href={wa(t(UI.askAbout) + t(it.n))}>{t(UI.writeWa)}</a><a class="btn q" href={path(locale, c.s)}>{t(UI.prices)}</a></div></div></div>)}
+</fieldset><a class="txt" href="#contact">{t(M.other)}</a>
+</section>

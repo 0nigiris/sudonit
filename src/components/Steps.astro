@@ -1,0 +1,9 @@
+---
+import { tr } from '../data/site';
+import { CHAT, M, STEPS } from '../data/more';
+const { locale } = Astro.props; const t = tr(locale);
+---
+<section class="wrap steps" data-see data-isl={t(M.stepsH)}>
+<div class="stack"><h2 class="in">{t(M.stepsH)}</h2><ol>{STEPS.map((x) => <li class="in"><h3>{t(x.t)}</h3><p class="sec">{t(x.d)}</p></li>)}</ol></div>
+<figure class="chat"><ul>{CHAT.map(([me, x]) => <li class:list={['in', me && 'c']}><span class="vh">{t(me ? M.you : M.me)}: </span>{t(x)}</li>)}</ul><figcaption>{t(M.example)}</figcaption></figure>
+</section>

@@ -1,0 +1,7 @@
+---
+import { tr, wa, type Service } from '../data/site';
+import { UI } from '../data/ui';
+const { items, s, locale } = Astro.props as { items: Service['groups'][0]['items']; s: Service; locale: any };
+const t = tr(locale);
+---
+<ul class="group num">{items.map((x) => <li><a href={wa(t(UI.askAbout) + t(x.n))} rel="noopener"><span>{t(x.n)}</span><b>{s.unit === 'hour' ? `${x.p} € ${t(UI.hour)}` : `${t(UI.from)} ${x.p} €`}</b></a></li>)}</ul>

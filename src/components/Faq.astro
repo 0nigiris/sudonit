@@ -1,0 +1,6 @@
+---
+import { tr } from '../data/site';
+import { FAQ, M } from '../data/more';
+const { locale, k } = Astro.props; const t = tr(locale);
+---
+<section class="wrap faq" data-see data-isl={t(M.faq)}><h2 class="in">{t(M.faqH)}</h2><div>{FAQ.filter((x) => x.f.split(' ').includes(k)).map((x) => <details name="faq"><summary><h3>{t(x.q)}</h3><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" /><path d="M9 3v12" /></svg></summary><p>{t(x.a)}</p></details>)}</div></section>
