@@ -5,6 +5,11 @@ export const UI = {
   write: ['Написать', 'Message me', 'Escríbeme'], writeWa: ['Написать в WhatsApp', 'Message me on WhatsApp', 'Escríbeme por WhatsApp'],
   mail: ['Почта', 'Email', 'Correo'], home: ['Главная', 'Home', 'Inicio'], about: ['Обо мне', 'About me', 'Sobre mí'],
   privacy: ['Конфиденциальность', 'Privacy', 'Privacidad'], terms: ['Условия', 'Terms', 'Condiciones'],
+  theme: ['Тема', 'Theme', 'Tema'], tAuto: ['Авто', 'Auto', 'Auto'], tLight: ['Светлая', 'Light', 'Clara'], tDark: ['Тёмная', 'Dark', 'Oscura'],
+  checkFree: ['Бесплатно, пять минут', 'Free, five minutes', 'Gratis, cinco minutos'], contacts: ['Контакты', 'Contacts', 'Contacto'],
+  often: ['Чаще всего просят', 'Asked for most', 'Lo más pedido'], allJobs: ['Все работы', 'Everything I do', 'Todos los trabajos'],
+  notHelped: ['Не помогло:', 'Did not help:', '¿No ha servido?'],
+  check: ['Проверьте сами', 'Check it yourself', 'Compruébalo tú'], checkD: ['Три вещи, которые можно сделать самому до звонка мастеру', 'Three things you can do yourself before calling anyone', 'Tres cosas que puedes hacer tú antes de llamar a nadie'],
   services: ['Услуги', 'Services', 'Servicios'], projects: ['Проекты', 'Projects', 'Proyectos'], lang: ['Язык', 'Language', 'Idioma'],
   from: ['от', 'from', 'desde'], hour: ['в час', 'per hour', 'por hora'],
   prices: ['Цены', 'Prices', 'Precios'], more: ['Подробнее', 'Learn more', 'Más información'], github: ['Открыть на GitHub', 'Open on GitHub', 'Abrir en GitHub'],
@@ -41,7 +46,9 @@ export const UI = {
   w2: ['Понятный язык', 'Plain language', 'Lenguaje claro'], w2d: ['Объясняю, что случилось и что я сделал.', 'I explain what happened and what I did.', 'Explico qué pasó y qué hice.'],
   w3: ['Если задача не моя', 'If the job is not for me', 'Si no es lo mío'], w3d: ['Скажу сразу и подскажу, к кому обратиться.', 'I say so at once and suggest who to ask.', 'Lo digo enseguida y te indico a quién acudir.'],
   w4: ['Сначала ремонт', 'Repair comes first', 'Primero reparar'], w4d: ['Новое предлагаю, только когда восстановить нельзя или невыгодно.', 'I suggest something new only when repair is impossible or not worth it.', 'Propongo algo nuevo solo si reparar no es posible o no compensa.'],
-  contactH: ['Расскажите, что случилось', 'Tell me what happened', 'Cuéntame qué ha pasado'],
+  contactH: ['Расскажите, что нужно', 'Tell me what you need', 'Cuéntame qué necesitas'],
+  contactFix: ['Расскажите, что случилось', 'Tell me what happened', 'Cuéntame qué ha pasado'],
+  contactLearn: ['Расскажите, что хотите разобрать', 'Tell me what you want to work through', 'Cuéntame qué quieres entender'],
   contactD: ['Обычно отвечаю в течение часа. На русском, английском или испанском.', 'I usually reply within an hour. In Russian, English or Spanish.', 'Suelo responder en una hora. En ruso, inglés o español.'],
   askAbout: ['Здравствуйте! Интересует: ', 'Hello! I am interested in: ', '¡Hola! Me interesa: '],
   rowHint: ['Нажмите на строку, откроется WhatsApp с готовым сообщением', 'Tap a row to open WhatsApp with a ready message', 'Pulsa una fila para abrir WhatsApp con el mensaje preparado'],
@@ -52,13 +59,13 @@ export const UI = {
   filTouch: ['Коснитесь мыши', 'Touch the mouse', 'Toca el ratón'], filLock: ['Экран заперт', 'Screen locked', 'Pantalla bloqueada'], filAgain: ['Вернуть', 'Reset', 'Reiniciar'],
   janSearch: ['Поиск', 'Search', 'Buscar'],
   alloW: ['Насыщенность', 'Weight', 'Grosor'], alloR: ['Округлость', 'Roundness', 'Redondez'], alloWord: ['Съешь ещё', 'Съешь ещё', 'Съешь ещё'], demo: ['Демонстрация', 'Demonstration', 'Demostración'],
-  updated: ['Обновлено 1 декабря 2026', 'Updated 1 December 2026', 'Actualizado el 1 de diciembre de 2026'],
+  updated: ['Обновлено 3 декабря 2026', 'Updated 3 December 2026', 'Actualizado el 3 de diciembre de 2026'],
 } satisfies Record<string, T>;
 
 export const LEGAL: Record<'privacy' | 'terms', { t: T; d: T }[]> = {
   privacy: [
     { t: ['Кто отвечает', 'Who is responsible', 'Responsable'], d: ['Владелец сайта Александр, Аликанте, Испания. Связь по любым вопросам о данных: {mail}.', 'The site owner is Alexander, Alicante, Spain. For anything about your data: {mail}.', 'El titular de la web es Alexander, Alicante, España. Para cualquier asunto sobre tus datos: {mail}.'] },
-    { t: ['Что сайт собирает', 'What this site collects', 'Qué recoge esta web'], d: ['Сайт не собирает персональные данные. Здесь нет форм, аналитики, рекламы и cookie, поэтому нет и баннера. Шрифты и скрипты лежат на самом сайте.', 'This site collects no personal data. It has no forms, analytics, ads or cookies, so there is no banner. Fonts and scripts are served from the site itself.', 'Esta web no recoge datos personales. No tiene formularios, analítica, anuncios ni cookies, por eso no hay aviso. Las fuentes y los scripts están en la propia web.'] },
+    { t: ['Что сайт собирает', 'What this site collects', 'Qué recoge esta web'], d: ['Сайт не собирает персональные данные. Здесь нет форм, аналитики, рекламы и cookie, поэтому нет и баннера. Шрифты и скрипты лежат на самом сайте. Если вы выберете тему в меню, браузер запомнит только это слово (light или dark) в localStorage на вашем устройстве. Сайт его никуда не отправляет, а кнопка «Авто» стирает его.', 'This site collects no personal data. It has no forms, analytics, ads or cookies, so there is no banner. Fonts and scripts are served from the site itself. If you pick a theme in the menu, your browser keeps just that word (light or dark) in localStorage on your device. It is never sent anywhere, and the Auto button erases it.', 'Esta web no recoge datos personales. No tiene formularios, analítica, anuncios ni cookies, por eso no hay aviso. Las fuentes y los scripts están en la propia web. Si eliges un tema en el menú, tu navegador guarda solo esa palabra (light o dark) en localStorage, en tu dispositivo. No se envía a ninguna parte y el botón Auto la borra.'] },
     { t: ['Хостинг', 'Hosting', 'Alojamiento'], d: ['Сайт размещён на GitHub Pages. GitHub может записывать IP-адреса посетителей для безопасности по своей политике.', 'The site is hosted on GitHub Pages. GitHub may log visitor IP addresses for security under its own policy.', 'La web se aloja en GitHub Pages. GitHub puede registrar las IP de los visitantes por seguridad según su política.'] },
     { t: ['Когда вы пишете', 'When you write', 'Cuando escribes'], d: ['WhatsApp, Telegram или почта передают мне ваше имя, контакт и текст. Я использую их, только чтобы ответить и выполнить работу, никому не передаю и для рассылок не использую.', 'WhatsApp, Telegram or email give me your name, contact and message. I use them only to reply and do the work, share them with nobody and send no newsletters.', 'WhatsApp, Telegram o el correo me dan tu nombre, contacto y mensaje. Los uso solo para responder y hacer el trabajo, no los comparto ni envío publicidad.'] },
     { t: ['Ваши файлы', 'Your files', 'Tus archivos'], d: ['При ремонте я открываю только то, что нужно для работы. Резервные копии удаляю, когда вы подтвердили, что всё на месте.', 'During a repair I open only what the work needs. I delete backups once you confirm everything is in place.', 'Durante una reparación abro solo lo necesario. Borro las copias cuando confirmas que todo está en su sitio.'] },

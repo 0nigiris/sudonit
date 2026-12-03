@@ -19,13 +19,15 @@ export const MAIL = `mailto:${EMAIL}`;
 type Item = { n: T; p: number };
 export type Service = {
   key: string; layer: T; name: T; lead: T; short: T; unit: 'from' | 'hour'; min: number;
-  groups: { t: T; items: Item[] }[]; notes: T[];
+  groups: { t: T; items: Item[] }[]; notes: T[]; top?: string[];
 };
 const i = (p: number, ru: string, en: string, es: string): Item => ({ p, n: [ru, en, es] });
 
 export const SERVICES: Service[] = [
   {
     key: 'repair', unit: 'from', min: 10,
+    // Десять частых: начало русского названия. Остальное на странице под «Все работы».
+    top: ['Ускорить медленный', 'Почистить от пыли', 'Переустановить', 'Поставить быстрый', 'Заменить экран', 'Восстановить разъём', 'Заменить батарею', 'Перенести всё', 'Попробовать вернуть', 'Подключить принтер'],
     layer: ['Плата', 'The board', 'La placa'],
     name: ['Ремонт и настройка', 'Repair and setup', 'Reparación y configuración'],
     short: ['Компьютеры, телефоны, консоли и домашняя техника', 'Computers, phones, consoles and home devices', 'Ordenadores, móviles, consolas y aparatos de casa'],
@@ -60,8 +62,6 @@ export const SERVICES: Service[] = [
         i(15, 'Подключить принтер', 'Connect a printer', 'Conectar una impresora'),
         i(20, 'Настроить Smart TV или приставку', 'Set up a smart TV or a streaming box', 'Configurar una Smart TV o un reproductor'),
         i(25, 'Настроить умный дом', 'Set up a smart home', 'Configurar el hogar inteligente'),
-        i(30, 'Установить камеры видеонаблюдения', 'Install security cameras', 'Instalar cámaras de vigilancia'),
-        i(40, 'Сделать медиацентр и хранилище файлов', 'Set up a media centre and file storage', 'Montar un centro multimedia y de archivos'),
       ] },
     ],
     notes: [

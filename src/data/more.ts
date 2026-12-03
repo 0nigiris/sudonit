@@ -13,6 +13,10 @@ export const M = {
   jdD: ['Ассистент, которого я пишу для Linux. Просите голосом или с клавиатуры, отвечает островок вверху экрана. Попробуйте сами.', 'An assistant I am writing for Linux. Ask by voice or keyboard and the island at the top of the screen replies. Try it.', 'Un asistente que programo para Linux. Pides por voz o con el teclado y responde la isla de arriba. Pruébalo.'],
   jdTry: ['Демонстрация на этой странице. Стекло можно потянуть.', 'A demonstration on this page. You can pull the glass.', 'Una demostración en esta página. Puedes tirar del cristal.'],
   jdWall: ['Обои: MacTahoe, vinceliuice, CC BY-SA 4.0, обрезаны', 'Wallpaper: MacTahoe by vinceliuice, CC BY-SA 4.0, cropped', 'Fondo: MacTahoe de vinceliuice, CC BY-SA 4.0, recortado'],
+  baH: ['До и после', 'Before and after', 'Antes y después'],
+  baD: ['Настоящие работы. Фото мои, без обработки нейросетью.', 'Real jobs. My own photos, not made or edited with AI.', 'Trabajos reales. Fotos mías, sin IA.'],
+  before: ['До', 'Before', 'Antes'], after: ['После', 'After', 'Después'],
+  video: ['Десять секунд работы JustDay, запись экрана', 'Ten seconds of JustDay, a screen recording', 'Diez segundos de JustDay, grabación de pantalla'],
   samples: ['Примеры', 'Samples', 'Ejemplos'],
   samplesD: ['Примеры сделаны для этого сайта с помощью нейросети, это не заказы клиентов', 'Samples made for this site with AI, not client work', 'Ejemplos hechos para esta web con IA, no son encargos'],
 } satisfies Record<string, T>;
@@ -61,3 +65,25 @@ export const JD: { q: T; a: T; n: T; k: string }[] = [
   { k: 'obs', q: ['Установи OBS', 'Install OBS', 'Instala OBS'], a: ['OBS установлен', 'OBS is installed', 'OBS está instalado'], n: ['Из надёжного источника. Пароль только в системном окне', 'From a trusted source. Your password goes only into the system dialog', 'De una fuente fiable. La contraseña, solo en el diálogo del sistema'] },
   { k: 'menu', q: ['Открой меню', 'Open the menu', 'Abre el menú'], a: ['Меню островка', 'Island menu', 'Menú de la isla'], n: ['Музыка, почта, громкость, выбор модели', 'Music, mail, volume, choice of model', 'Música, correo, volumen, elección de modelo'] },
 ];
+// Страница «Проверьте сами»: только безопасные шаги, без вскрытия корпуса.
+export const CHECK: { t: T; s: T[]; n: string }[] = [
+  { n: 'Ускорить медленный', t: ['Компьютер тормозит или греется', 'The computer is slow or hot', 'El ordenador va lento o se calienta'], s: [
+    ['Перезагрузите его. Именно перезагрузка, сон и закрытая крышка не считаются.', 'Restart it. A real restart: sleep and closing the lid do not count.', 'Reinícialo. Un reinicio de verdad: suspender o cerrar la tapa no cuenta.'],
+    ['Освободите место: на системном диске должно оставаться хотя бы 15 % свободного.', 'Free up space: keep at least 15% of the system drive empty.', 'Libera espacio: deja al menos un 15 % libre en el disco del sistema.'],
+    ['Уберите лишнее из автозагрузки. В Windows: Ctrl+Shift+Esc, вкладка «Автозагрузка».', 'Turn off startup apps you do not need. On Windows: Ctrl+Shift+Esc, Startup tab.', 'Quita programas del inicio. En Windows: Ctrl+Shift+Esc, pestaña Inicio.'],
+    ['Ноутбук ставьте на стол, а не на одеяло или колени: снизу он забирает воздух.', 'Put the laptop on a table, not a blanket or your lap: it breathes from below.', 'Pon el portátil en una mesa, no en una manta ni en las piernas: respira por debajo.'],
+  ] },
+  { n: 'Восстановить разъём', t: ['Не включается или не заряжается', 'It will not turn on or charge', 'No enciende o no carga'], s: [
+    ['Попробуйте другую розетку и другой кабель. Это причина чаще, чем кажется.', 'Try another socket and another cable. It is the cause more often than you would think.', 'Prueba otro enchufe y otro cable. Es la causa más a menudo de lo que parece.'],
+    ['Подержите кнопку питания 20 секунд, потом включите как обычно.', 'Hold the power button for 20 seconds, then turn it on as usual.', 'Mantén el botón de encendido 20 segundos y luego enciende como siempre.'],
+    ['Посветите фонариком в разъём. Пыль можно выдуть, но не ковыряйте металлом.', 'Shine a torch into the port. You can blow dust out, but never poke it with metal.', 'Mira el conector con una linterna. Puedes soplar el polvo, pero nunca metas nada metálico.'],
+    ['Телефон оставьте на зарядке на 30 минут, прежде чем делать выводы.', 'Leave a phone charging for 30 minutes before deciding anything.', 'Deja el móvil cargando 30 minutos antes de sacar conclusiones.'],
+  ] },
+  { n: 'Попробовать вернуть', t: ['Пропали файлы', 'Files are gone', 'He perdido archivos'], s: [
+    ['Перестаньте записывать на этот диск: каждая новая запись уменьшает шансы.', 'Stop writing to that drive: every new write lowers the chances.', 'Deja de escribir en ese disco: cada escritura nueva reduce las posibilidades.'],
+    ['Загляните в корзину и в облако: OneDrive, Google Drive или iCloud.', 'Check the bin and the cloud: OneDrive, Google Drive or iCloud.', 'Mira en la papelera y en la nube: OneDrive, Google Drive o iCloud.'],
+    ['Поищите по имени файла или по слову из него через поиск системы.', 'Search for the file name or a word inside it with the system search.', 'Busca el nombre del archivo o una palabra de dentro con el buscador del sistema.'],
+    ['Не ставьте программы восстановления на тот же диск.', 'Do not install recovery tools on the same drive.', 'No instales programas de recuperación en ese mismo disco.'],
+  ] },
+];
+export const STOP: T = ['Если пахнет гарью, батарея вздулась или внутрь попала вода, выключите устройство, не заряжайте его и напишите мне.', 'If it smells burnt, the battery has swollen or water got inside, turn it off, do not charge it and write to me.', 'Si huele a quemado, la batería está hinchada o ha entrado agua, apágalo, no lo cargues y escríbeme.'];

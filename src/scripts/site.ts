@@ -66,6 +66,15 @@ const toggle = (to: boolean, focus = false) => {
 const endGreet = () => { greet = false; isl.classList.remove('greet'); };
 btn.addEventListener('click', (e) => toggle(!open, e.detail === 0));
 menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) toggle(false); });
+// Тема: пусто = как в системе. Хранится только выбор, в localStorage.
+const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')], tb = [...menu.querySelectorAll<HTMLButtonElement>('[data-t]')];
+const theme = (m: string) => {
+  if (m) document.documentElement.dataset.theme = m; else delete document.documentElement.dataset.theme;
+  metas.forEach((x, i) => (x.content = (m || (i ? 'dark' : 'light')) === 'dark' ? '#0e0e0f' : '#f5f5f4'));
+  tb.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === m)));
+};
+theme(document.documentElement.dataset.theme ?? '');
+tb.forEach((b) => b.addEventListener('click', () => { theme(b.dataset.t!); try { b.dataset.t ? localStorage.setItem('theme', b.dataset.t) : localStorage.removeItem('theme'); } catch {} }));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false, true); });
 addEventListener('pointerdown', (e) => { if (!isl.contains(e.target as Node)) toggle(false); });
 isl.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !isl.contains(e.relatedTarget as Node)) toggle(false); });

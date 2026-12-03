@@ -13,6 +13,8 @@
 - Без JavaScript и при уменьшенной анимации показывается неподвижная версия с теми же текстами и ссылками.
 - Стекло: размытие фона везде, преломление только в Chromium на компьютере (функция `lens` в `site.ts`). Приём подсмотрен в [shuding/liquid-glass](https://github.com/shuding/liquid-glass) (MIT), код свой.
 - Фото: положите файл `portrait`, `repair`, `tutoring`, `creation`, `bench`, `phones`, `files`, `code`, `video`, `web` или `sample1`–`sample4` (jpg, png, webp) в `src/assets/photos/`, место под него появится само.
+- Настоящие фото «до и после» (`before1`/`after1`…) и видео JustDay (`public/video/justday.mp4`): как снять, в `docs/photo-prompts.md`.
+- Тема: как в системе или выбранная в меню островка (хранится в localStorage).
 - Прошлая версия сайта: `archive/site-2026-06/`.
 
 ```sh

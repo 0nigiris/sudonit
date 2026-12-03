@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Laptop from '../components/Laptop.astro';
 import Photo from '../components/Photo.astro';
@@ -10,9 +11,9 @@ import Faq from '../components/Faq.astro';
 import JdGlass from '../components/JdGlass.astro';
 import { ACTIVE, AGE, EMAIL, LOCALES, MAIL, PROJECTS, SERVICES, gh, path, tr, wa, type Locale } from '../data/site';
 import { LEGAL, UI } from '../data/ui';
-import { M } from '../data/more';
+import { CHECK, M, STOP } from '../data/more';
 export function getStaticPaths() {
-  const pages = ['', 'about', 'privacy', 'terms', ...SERVICES.map((s) => s.key), ...PROJECTS.map((p) => p.key)];
+  const pages = ['', 'about', 'check', 'privacy', 'terms', ...SERVICES.map((s) => s.key), ...PROJECTS.map((p) => p.key)];
   return LOCALES.flatMap((locale) => pages.map((page) => ({ params: { slug: [locale === 'ru' ? '' : locale, page].filter(Boolean).join('/') || undefined }, props: { locale, page } })));
 }
 const { locale, page } = Astro.props as { locale: Locale; page: string };
@@ -37,9 +38,12 @@ const photoAlt: Record<string, string> = { repair: t(S('repair').short), tutorin
 const meta = s ? { title: t(s.name), desc: t(s.lead), label: t(s.name), note: price(s), ask: ask(t(s.name)) }
   : p ? { title: p.name, desc: t(p.lead), label: p.name, note: '', noindex: p.stopped }
   : legal ? { title: t(UI[page as 'privacy']), desc: t(legal[0].d).replace('{mail}', EMAIL), label: t(UI[page as 'privacy']) }
+  : page === 'check' ? { title: t(UI.check), desc: t(UI.checkD), label: t(UI.check), note: t(UI.checkFree), ask: t(UI.askAbout) + t(UI.check) }
   : page === 'about' ? { title: t(UI.about), desc: t(UI.about1), label: t(UI.about) } : { desc: t(UI.introStatic) };
 // Фото встают сами, как только файл появится в src/assets/photos
 const slot: Record<string, string[]> = { repair: ['', 'phones', 'files'], tutoring: ['', 'code'], creation: ['', 'video', 'web'] };
+const pairs = [1, 2, 3].filter((n) => Object.keys(import.meta.glob('/src/assets/photos/before*.*')).some((k) => k.includes(`/before${n}.`)));
+const video = existsSync('public/video/justday.mp4');
 const hasSamples = Object.keys(import.meta.glob('/src/assets/photos/sample1.*')).length > 0;
 const tick = 'M3 9.5l4 4 8-9';
 ---
@@ -76,7 +80,8 @@ const tick = 'M3 9.5l4 4 8-9';
 {s && <>
 <section class="wrap phero"><div class="stack"><h1>{t(s.name)}</h1><p class="lead">{t(s.lead)}</p><div class="row"><a class="btn" href={wa(ask(t(s.name)))}>{t(UI.writeWa)}</a><a class="btn q" href="#prices">{t(UI.prices)}</a></div></div><Laptop focus={focus[s.key]} shots={[jd('music')]} /></section>
 <section class="wrap svc band tight" id="prices" data-see><div class="stack"><h2 class="in">{t(UI.prices)}</h2><p class="lead in">{t(UI.approx)}</p><ul class="notes in">{s.notes.map((n) => <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d={tick} /></svg>{t(n)}</li>)}</ul><Photo name={s.key} alt={photoAlt[s.key]} locale={locale} /></div>
-<div class="groups">{s.groups.map((g, i) => <div><h2>{t(g.t)}</h2><Prices items={g.items} s={s} locale={locale} />{slot[s.key]?.[i] && <Photo name={slot[s.key][i]} alt={t(g.t)} locale={locale} />}</div>)}<p class="sec sm" style="margin:0 20px">{t(UI.rowHint)}</p></div></section>
+<div class="groups">{s.top && <div><h2>{t(UI.often)}</h2><Prices items={s.top.map((n) => item(s, n))} s={s} locale={locale} /></div>}{(() => { const all = s.groups.map((g, i) => <div><h2>{t(g.t)}</h2><Prices items={g.items} s={s} locale={locale} />{slot[s.key]?.[i] && <Photo name={slot[s.key][i]} alt={t(g.t)} locale={locale} />}</div>); return s.top ? <details class="more"><summary>{t(UI.allJobs)}</summary><div class="groups">{all}</div></details> : all; })()}<p class="sec sm" style="margin:0 20px">{t(UI.rowHint)}</p></div></section>
+{s.key === 'repair' && pairs.length > 0 && <section class="wrap samples ba" data-see><div class="stack"><h2 class="in">{t(M.baH)}</h2><p class="lead in">{t(M.baD)}</p></div>{pairs.map((n) => <div class="pair"><Photo name={`before${n}`} alt={t(M.before)} cap={t(M.before)} locale={locale} /><Photo name={`after${n}`} alt={t(M.after)} cap={t(M.after)} locale={locale} /></div>)}</section>}
 {s.key === 'creation' && hasSamples && <section class="wrap samples" data-see><div class="stack"><h2 class="in">{t(M.samples)}</h2><p class="lead in">{t(M.samplesD)}</p></div>{[1, 2, 3, 4].map((n) => <Photo name={`sample${n}`} alt={`${t(M.samples)} ${n}`} locale={locale} />)}</section>}
 {s.key === 'repair' && <Steps locale={locale} />}
 <Faq locale={locale} k={s.key} />
@@ -84,6 +89,7 @@ const tick = 'M3 9.5l4 4 8-9';
 
 {p && <div class="wrap page">
 <header class="stack" style="margin-bottom:72px"><h1>{p.name}</h1><p class="lead">{t(p.lead)}</p><p class="sec sm">{t(p.meta)}</p>{p.note && <p class="stop">{t(p.note)}</p>}<div class="row"><a class="btn" href={gh(p.repo)} rel="noopener">{t(UI.github)}</a></div>{p.install && <div class="code"><code tabindex="0">{p.install}</code><button class="btn q copy" type="button" data-ok={t(UI.copied)}>{t(UI.copy)}</button></div>}</header>
+{p.key === 'justday' && video && <figure class="vid"><video src="/video/justday.mp4" poster="/video/justday.jpg" controls muted playsinline preload="none" width="1920" height="1080" aria-label={t(M.video)}></video><figcaption class="sec sm">{t(M.video)}</figcaption></figure>}
 {p.key === 'justday' && <div class="wall" style="margin-bottom:96px"><img class="shot a" src={jd('music')} srcset={`${jd('music').replace('.webp', '-s.webp')} 960w, ${jd('music')} 1920w`} sizes="(max-width:1250px) 100vw, 1200px" alt={t(UI.altMusic)} width="1920" height="1080" /><img class="shot b" src={jd('answer').replace('.webp', '-s.webp')} srcset={`${jd('answer').replace('.webp', '-s.webp')} 960w, ${jd('answer')} 1920w`} sizes="(max-width:900px) 100vw, 600px" alt={t(UI.altAnswer)} width="1920" height="1080" loading="lazy" /><img class="shot b" src={jd('settings').replace('.webp', '-s.webp')} srcset={`${jd('settings').replace('.webp', '-s.webp')} 960w, ${jd('settings')} 1920w`} sizes="(max-width:900px) 100vw, 600px" alt={t(UI.altSettings)} width="1920" height="1080" loading="lazy" /></div>}
 {!p.stopped && p.key !== 'justday' && <div data-see style="margin-bottom:96px"><Demo k={p.key} locale={locale} /><p class="sec sm" style="margin-top:12px">{t(UI.demo)}</p></div>}
 <ul class="facts">{p.facts.map((f) => <li><h3>{t(f.t)}</h3><p>{t(f.d)}</p></li>)}</ul>
@@ -94,6 +100,10 @@ const tick = 'M3 9.5l4 4 8-9';
 
 {page === 'about' && <div class="wrap page"><div class="phero" style="padding:0 0 96px;min-height:0"><div class="stack"><h1>{t(UI.aboutH)}</h1>{AGE && <p class="lead num">{t(UI.age).replace('{n}', String(AGE))}</p>}<p class="lead">{t(UI.about1)}</p><p class="lead">{t(UI.about2)}</p></div><div data-see><Photo name="portrait" alt={t(UI.aboutH)} locale={locale} eager /></div></div>
 <h2 style="margin-bottom:40px">{t(UI.how)}</h2><ul class="facts">{([['w1', 'w1d'], ['w2', 'w2d'], ['w3', 'w3d'], ['w4', 'w4d']] as const).map(([a, b]) => <li><h3>{t(UI[a])}</h3><p>{t(UI[b])}</p></li>)}</ul></div>}
+
+{page === 'check' && <div class="wrap page"><header class="stack" style="margin-bottom:72px"><h1>{t(UI.check)}</h1><p class="lead">{t(UI.checkD)}</p></header>
+<ol class="facts tips">{CHECK.map((c) => { const it = item(S('repair'), c.n); return <li><h2>{t(c.t)}</h2><ol>{c.s.map((x) => <li>{t(x)}</li>)}</ol><a class="txt" href={wa(t(UI.askAbout) + t(it.n))}>{t(UI.notHelped)} {t(it.n).toLowerCase()}, {t(UI.from).toLowerCase()} {it.p} €</a></li>; })}</ol>
+<p class="stop" style="margin-top:72px">{t(STOP)}</p></div>}
 
 {legal && <div class="wrap page"><header class="stack" style="margin-bottom:56px"><h1>{t(UI[page as 'privacy'])}</h1><p class="sec">{t(UI.updated)}</p></header><div class="prose">{legal.map((x) => <section><h2>{t(x.t)}</h2><p set:html={withMail(t(x.d))} /></section>)}</div></div>}
 </Base>
