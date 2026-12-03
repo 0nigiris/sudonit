@@ -8,9 +8,13 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
 // Один кадр на всё: сначала шагают все пружины, потом один раз рисуются сцены
 const moving = new Set<Spring>(), late = new Set<() => void>();
-let raf = 0, was = 0;
+let raf = 0, was = 0, slow = 0, seen = 0;
+// Firefox заметно тяжелее рисует размытие стекла поверх живого 3D: ему лёгкий режим сразу
+if (CSS.supports('-moz-appearance', 'none')) document.documentElement.classList.add('lite');
 const frame = (n: number) => {
-  const d = clamp((n - was) / 1000, 0.004, 0.05); was = n;
+  const raw = n - was, d = clamp(raw / 1000, 0.004, 0.05); was = n;
+  // Слабый компьютер: если в движении больше трети кадров дольше 28 мс, упрощаем картинку один раз
+  if (slow >= 0 && raw > 4 && raw < 500) { slow += raw > 28 ? 1 : 0; if (++seen === 90) { if (slow > 20) document.documentElement.classList.add('lite'); slow = -1; } }
   moving.forEach((s) => s.step(d));
   const l = [...late]; late.clear(); l.forEach((f) => f());
   raf = moving.size || late.size ? requestAnimationFrame(frame) : 0;
@@ -74,6 +78,10 @@ const theme = (m: string) => {
   tb.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === m)));
 };
 theme(document.documentElement.dataset.theme ?? '');
+// Часы в Аликанте: видно, удобно ли сейчас писать
+const clock = $('.clock', menu)!, hm = new Intl.DateTimeFormat(document.documentElement.lang, { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
+const tick = () => { clock.firstElementChild!.textContent = hm.format(new Date()); };
+tick(); clock.hidden = false; setInterval(tick, 30000);
 tb.forEach((b) => b.addEventListener('click', () => { theme(b.dataset.t!); try { b.dataset.t ? localStorage.setItem('theme', b.dataset.t) : localStorage.removeItem('theme'); } catch {} }));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false, true); });
 addEventListener('pointerdown', (e) => { if (!isl.contains(e.target as Node)) toggle(false); });

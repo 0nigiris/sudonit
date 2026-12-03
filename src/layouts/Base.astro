@@ -7,6 +7,17 @@ const { locale, title, desc, page, label, note = '', ask = '', noindex } = Astro
 const t = tr(locale), url = (l: Locale) => new URL(path(l, page), Astro.site).href;
 const full = title ? `${title} | ${BRAND}` : `${t(ME)} | ${BRAND}`;
 const contactH = ({ repair: UI.contactFix, check: UI.contactFix, tutoring: UI.contactLearn } as Record<string, typeof UI.contactH>)[page] ?? UI.contactH;
+// Значки нарисованы здесь же, по 24 px, линией 1.75. Цвета плиток как в островке JustDay.
+const I: Record<string, string> = {
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  chat: '<path d="M4 5h16v11H10l-6 4z"/>', send: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  repair: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+  image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 8"/>',
+  check: '<path d="M5 12l4 4 10-10"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', auto: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+};
+const TILE: Record<string, [string, string]> = { repair: ['#30a46c', 'repair'], tutoring: ['#0a84ff', 'book'], creation: ['#ff9f0a', 'image'], check: ['#bf5af2', 'check'] };
 const contacts = [['WhatsApp', wa(ask)], ['Telegram', TG], [t(UI.mail), MAIL]];
 ---
 <!doctype html>
@@ -29,22 +40,24 @@ const contacts = [['WhatsApp', wa(ask)], ['Telegram', TG], [t(UI.mail), MAIL]];
 <header id="isl">
 <div class="bar"><span class="nm">{label ?? BRAND}</span><button type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12" /><path d="M2 11h12" /></svg><span class="vh">{t(UI.menu)}</span><b>{label ?? BRAND}</b></button><i>{note}</i><a class="go" href={wa(ask)}>{t(UI.write)}</a></div>
 <nav class="big" id="menu" aria-label={t(UI.menu)}>
-<p class="mh" id="m-s">{t(UI.services)}</p>
-<div class="g" role="group" aria-labelledby="m-s">{SERVICES.map((s) => <a href={path(locale, s.key)} aria-current={page === s.key ? 'page' : undefined}>{t(s.name)}<small>{s.unit === 'hour' ? `${s.min} € ${t(UI.hour)}` : `${t(UI.from)} ${s.min} €`}</small></a>)}<a href={path(locale, 'check')} aria-current={page === 'check' ? 'page' : undefined}>{t(UI.check)}<small>{t(UI.checkFree)}</small></a></div>
-<p class="mh" id="m-p">{t(UI.soft)}</p>
-<div class="g" role="group" aria-labelledby="m-p">{ACTIVE.map((p) => <a href={path(locale, p.key)} aria-current={page === p.key ? 'page' : undefined}>{p.name}<small>{t(p.kind)}</small></a>)}</div>
-<div class="c"><a href={path(locale)} aria-current={page === '' ? 'page' : undefined}>{t(UI.home)}</a><a href={path(locale, 'about')} aria-current={page === 'about' ? 'page' : undefined}>{t(UI.about)}</a><a href="#contact">{t(UI.contacts)}</a></div>
-<p class="mh" id="m-w">{t(UI.write)}</p>
-<div class="c w" role="group" aria-labelledby="m-w">{contacts.map(([n, h]) => <a href={h}>{n}</a>)}</div>
-<div class="set"><p class="mh" id="m-t">{t(UI.theme)}</p><div class="c th" role="group" aria-labelledby="m-t">{([['', UI.tAuto], ['light', UI.tLight], ['dark', UI.tDark]] as const).map(([k, n]) => <button type="button" data-t={k} aria-pressed={k ? 'false' : 'true'}>{t(n)}</button>)}</div>
-<p class="mh" id="m-l">{t(UI.lang)}</p><div class="c" role="group" aria-labelledby="m-l">{LOCALES.map((l) => <a href={path(l, page)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{NAMES[l]}</a>)}</div></div>
+<div class="mt"><img src="/favicon.svg" alt="" width="40" height="40" /><div><b>{t(ME)}</b><small>Alicante · {t(UI.reply).toLowerCase()}</small></div>
+<p class="clock" hidden><b></b><small>{t(UI.now)}</small></p>
+<div class="ib"><a href={path(locale)} aria-label={t(UI.home)} title={t(UI.home)} aria-current={page === '' ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I.home} /></a><a href={path(locale, 'about')} aria-label={t(UI.about)} title={t(UI.about)} aria-current={page === 'about' ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I.me} /></a></div></div>
+<form class="ask" action="https://wa.me/34691809846" method="get"><label class="vh" for="ask">{t(UI.askSend)}</label><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I.chat} /><input id="ask" name="text" placeholder={t(UI.askPh)} autocomplete="off" enterkeyhint="send" /><button aria-label={t(UI.askSend)} title={t(UI.askSend)}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I.send} /></button></form>
+<div class="mg">
+<div class="wc"><div class="tl"><span class="ic" style="background:#30d158"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I.chat} /></span><span><b>{t(UI.write)}</b><small>{t(UI.reply)}</small></span></div><div class="ch">{contacts.map(([n, h]) => <a href={h}>{n}</a>)}</div></div>
+<div class="tiles">{[...SERVICES.map((x) => ({ k: x.key, n: t(x.name), d: x.unit === 'hour' ? `${x.min} € ${t(UI.hour)}` : `${t(UI.from)} ${x.min} €` })), { k: 'check', n: t(UI.check), d: t(UI.checkFree) }].map((x) => <a href={path(locale, x.k)} class="tl" aria-current={page === x.k ? 'page' : undefined}><span class="ic" style={`background:${TILE[x.k][0]}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I[TILE[x.k][1]]} /></span><span><b>{x.n}</b><small>{x.d}</small></span></a>)}</div>
+</div>
+<div class="seg"><p class="mh" id="m-p">{t(UI.soft)}</p><div role="group" aria-labelledby="m-p">{ACTIVE.map((p) => <a href={path(locale, p.key)} aria-current={page === p.key ? 'page' : undefined}><b>{p.name}</b><small>{t(p.kind)}</small></a>)}</div></div>
+<div class="seg two"><div><p class="mh" id="m-t">{t(UI.theme)}</p><div class="th" role="group" aria-labelledby="m-t">{([['', UI.tAuto, 'auto'], ['light', UI.tLight, 'sun'], ['dark', UI.tDark, 'moon']] as const).map(([k, n, ic]) => <button type="button" data-t={k} aria-pressed={k ? 'false' : 'true'}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I[ic]} />{t(n)}</button>)}</div></div>
+<div><p class="mh" id="m-l">{t(UI.lang)}</p><div role="group" aria-labelledby="m-l">{LOCALES.map((l) => <a href={path(l, page)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{NAMES[l]}</a>)}</div></div></div>
 </nav>
 <div class="hi" aria-hidden="true"><b>{{ ru: 'Здравствуйте', en: 'Hello', es: 'Hola' }[locale]}</b><span>{{ ru: 'Это сайт Александра', en: 'This is Alexander’s site', es: 'Esta es la web de Alexander' }[locale]}</span></div>
 </header>
 <main id="main" tabindex="-1" style="outline:0"><slot /></main>
 <footer id="contact" data-see data-isl={BRAND}><div class="wrap">
 <div class="stack"><h2 class="in">{t(contactH)}</h2><p class="lead in">{t(UI.contactD)}</p><div class="row in">{contacts.map(([n, h], i) => <a class:list={['btn', i && 'q']} href={h}>{n}</a>)}</div><a class="txt" href={MAIL}>{EMAIL}</a></div>
-<div class="end"><span>{t(ME)}, {BRAND}, Alicante</span><a href={path(locale, 'privacy')}>{t(UI.privacy)}</a><a href={path(locale, 'terms')}>{t(UI.terms)}</a>{LOCALES.filter((l) => l !== locale).map((l) => <a href={path(l, page)} lang={l} hreflang={l}>{NAMES[l]}</a>)}</div>
+<div class="end"><span>{t(ME)}, {BRAND}, Alicante</span><a href={path(locale, 'check')}>{t(UI.check)}</a><a href={path(locale, 'privacy')}>{t(UI.privacy)}</a><a href={path(locale, 'terms')}>{t(UI.terms)}</a>{LOCALES.filter((l) => l !== locale).map((l) => <a href={path(l, page)} lang={l} hreflang={l}>{NAMES[l]}</a>)}</div>
 </div></footer>
 <script>import '../scripts/site';</script>
 </body></html>
