@@ -71,18 +71,19 @@ const endGreet = () => { greet = false; isl.classList.remove('greet'); };
 btn.addEventListener('click', (e) => toggle(!open, e.detail === 0));
 menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) toggle(false); });
 // Тема: пусто = как в системе. Хранится только выбор, в localStorage.
-const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')], tb = [...menu.querySelectorAll<HTMLButtonElement>('[data-t]')];
-const theme = (m: string) => {
-  if (m) document.documentElement.dataset.theme = m; else delete document.documentElement.dataset.theme;
+const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')], tt = $('.tt', menu) as HTMLButtonElement;
+// Одна круглая кнопка перебирает Авто → Светлая → Тёмная; значок и подпись показывают текущую
+const MODES = ['', 'light', 'dark'], ICONS = [tt.innerHTML, '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'];
+const names = tt.dataset.l!.split('|'), what = tt.title.split(':')[0];
+const theme = (m: string) => { if (m) document.documentElement.dataset.theme = m; else delete document.documentElement.dataset.theme;
   metas.forEach((x, i) => (x.content = (m || (i ? 'dark' : 'light')) === 'dark' ? '#0e0e0f' : '#f5f5f4'));
-  tb.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === m)));
-};
+  const i = MODES.indexOf(m); tt.innerHTML = ICONS[i]; tt.title = tt.ariaLabel = `${what}: ${names[i]}`; };
 theme(document.documentElement.dataset.theme ?? '');
+tt.addEventListener('click', () => { const m = MODES[(MODES.indexOf(document.documentElement.dataset.theme ?? '') + 1) % 3]; theme(m); try { m ? localStorage.setItem('theme', m) : localStorage.removeItem('theme'); } catch {} });
 // Часы в Аликанте: видно, удобно ли сейчас писать
 const clock = $('.clock', menu)!, hm = new Intl.DateTimeFormat(document.documentElement.lang, { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
 const tick = () => { clock.firstElementChild!.textContent = hm.format(new Date()); };
 tick(); clock.hidden = false; setInterval(tick, 30000);
-tb.forEach((b) => b.addEventListener('click', () => { theme(b.dataset.t!); try { b.dataset.t ? localStorage.setItem('theme', b.dataset.t) : localStorage.removeItem('theme'); } catch {} }));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false, true); });
 addEventListener('pointerdown', (e) => { if (!isl.contains(e.target as Node)) toggle(false); });
 isl.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !isl.contains(e.relatedTarget as Node)) toggle(false); });
@@ -188,7 +189,8 @@ if (scene && !calm) {
       X.set(small ? (parts ? 34 : 50) : n === 0 ? 66 : parts ? 25 : 50); const ph = PH, top = n ? T[n - 1].offsetHeight + 144 : 0; // низ раскрытого островка
       const floor = small && parts ? calls[n - 1].offsetTop : ph;
       Y.set(n === 0 ? (small ? 40 : 60) : ((parts ? (top + floor) / 2 - (small ? w0 * 0.07 : 0) : top + w0 * (small ? 0.84 : 0.77)) / ph) * 100);
-      S.set(n === 0 ? (small ? 84 : 78) : parts ? (small ? 62 : 58) : 100);
+      // под раскрытым островком места меньше на низких экранах: деталь уменьшается, чтобы не уйти за низ
+      S.set(n === 0 ? (small ? 84 : 78) : parts ? (small ? 62 : 58 * Math.min(1, (ph - top) / (w0 * 0.97))) : 100);
       hero.classList.toggle('on', n === 0);
       calls.forEach((c, i) => c.classList.toggle('on', i === n - 1));
       tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n - 1))); T.forEach((t, i) => t.classList.toggle('on', i === n - 1));

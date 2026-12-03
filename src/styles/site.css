@@ -48,8 +48,8 @@ button,input{font:inherit;color:inherit}
 .big svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .big a,.big button{transition:background-color .16s}
 .mt{display:flex;align-items:center;gap:12px;padding:4px 0}.mt img{width:40px;height:40px;border-radius:12px}.mt>div:nth-child(2){margin-right:auto;min-width:0}.mt b{font-weight:600}
-.clock{text-align:right;line-height:1.1}.clock b{font-size:28px;font-weight:600;letter-spacing:-.02em}.js .clock{display:block}.clock[hidden]{display:none}
-.ib{display:flex;gap:8px}.ib a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff1a}
+.clock{text-align:right;line-height:1.1;white-space:nowrap}.clock b{font-size:28px;font-weight:600;letter-spacing:-.02em}.js .clock{display:block}.clock[hidden]{display:none}
+.ib{display:flex;align-items:center;gap:8px}.ib>a,.tt{all:unset;cursor:pointer;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff1a}
 .ask{display:flex;align-items:center;gap:8px;height:52px;padding:0 4px 0 16px;border-radius:16px;background:#ffffff14}.ask>svg{color:#ffffffa6}
 .ask input{all:unset;flex:1;min-width:0;height:100%;color:#fff}.ask input::placeholder{color:#ffffff8c}
 .ask button{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#000}
@@ -62,14 +62,13 @@ button,input{font:inherit;color:inherit}
 .seg{display:grid;gap:8px}.seg>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:4px;border-radius:16px;background:#ffffff0f}
 .seg a,.seg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:44px;padding:6px 8px;border-radius:12px;text-align:center;min-width:0}
 .seg small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-.seg button{flex-direction:row;gap:8px}.seg button svg{width:16px;height:16px}
-.seg.two{grid-template-columns:1fr 1fr;gap:12px;padding:0;background:none}.seg.two>div{display:grid;grid-auto-flow:row;gap:8px;padding:0;background:none}.seg.two>div>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:4px;border-radius:16px;background:#ffffff0f}
+.lg{display:flex;border-radius:22px;background:#ffffff1a}.lg a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:22px;font-size:13px;font-weight:500;color:#ffffffa6}.lg [aria-current]{background:#fff;color:#000;box-shadow:none}
+html:not(.js) .tt{display:none}
 .mh{color:#ffffffa6;font-size:13px;padding:0 4px}
-.big [aria-current]{box-shadow:inset 0 0 0 1px #ffffff66}.seg [aria-current],.big [aria-pressed=true]{background:#fff;color:#000;box-shadow:none}.seg [aria-current] small{color:#0009}
+.big [aria-current]{box-shadow:inset 0 0 0 1px #ffffff66}.seg [aria-current]{background:#fff;color:#000;box-shadow:none}.seg [aria-current] small{color:#0009}
 .big :focus-visible{outline:3px solid #8fd3b3;outline-offset:2px}
-html:not(.js) .seg.two>div:first-child{display:none}html:not(.js) .seg.two{grid-template-columns:1fr}
-@media(hover:hover){.ib a:hover,.tiles a:hover,.seg a:not([aria-current]):hover,.seg button:not([aria-pressed=true]):hover{background:#ffffff26}.ch a:hover,.ask button:hover{background:#e0e0e2}}
-@media(max-width:640px){.mg,.seg.two{grid-template-columns:1fr}.clock{display:none!important}.seg:not(.two)>div{grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr}.seg:not(.two) small{display:none}}
+@media(hover:hover){.ib>a:hover,.tt:hover,.lg a:not([aria-current]):hover,.tiles a:hover,.seg a:not([aria-current]):hover{background:#ffffff26}.ch a:hover,.ask button:hover{background:#e0e0e2}}
+@media(max-width:640px){.mg{grid-template-columns:1fr}.mt{flex-wrap:wrap}.mt .ib{width:100%;justify-content:flex-end}.clock{display:none!important}.seg>div{grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr}.seg small{display:none}}
 .hi{display:none}
 .js .bar button{display:inline-flex;min-width:0}.js .bar .nm{display:none}
 .js #isl{position:fixed;top:12px;left:50%;margin:0;translate:-50% 0;width:280px;height:52px;contain:layout paint}
