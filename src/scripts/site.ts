@@ -144,8 +144,8 @@ if (scene && !calm) {
   const val = (v: number, response: number, damping: number) => new Spring(v, req, response, damping);
   const E = val(0, 0.6, 0.8), F = val(0, 0.6, 0.85), X = val(64, 0.6, 0.82), Y = val(58, 0.6, 0.82), S = val(78, 0.6, 0.82);
   const K = order.map(() => val(0, 0.56, 0.78)), U = order.map(() => val(0, 0.3, 0.7)), tx = val(0, 0.7, 0.9), ty = val(0, 0.7, 0.9), dr = val(0, 0.6, 0.45);
-  let W = 1, PH = 1, w0 = 1; // размеры снимаются один раз, в кадре их не спрашиваем
-  const size = () => { W = innerWidth; PH = pin.offsetHeight; w0 = L.o.offsetWidth; };
+  let W = 1, PH = 1, w0 = 1, cw = 0; // размеры снимаются один раз, в кадре их не спрашиваем
+  const size = () => { W = innerWidth; PH = pin.offsetHeight; L.o.style.removeProperty('--w'); w0 = L.o.offsetWidth; cw = 0; };
   let act = -1;
   // Слои не могут пройти друг сквозь друга. Деталь выезжает ящиком в своей плоскости (k 0…0.5) и только за краем стопки
   // поворачивается к зрителю (0.5…1). Следующая трогается, когда прошлая снова параллельна, стопка закрывается пустой.
@@ -159,11 +159,13 @@ if (scene && !calm) {
     gate();
     const e = clamp(E.x / 100, 0, 1.15), f = F.x / 100, small = W <= 800, sc = S.x / 100;
     const rx = mix(mix(58, 62, e) + ty.x, 72, f), rz = mix(mix(-18, -34, e), 0, f) + tx.x * (1 - f * 0.7) + dr.x;
-    L.o.style.transform = `translate(-50%,-50%) translate(${(X.x / 100) * W}px,${(Y.x / 100) * PH}px) scale(${sc})`;
+    // Размер меняется настоящей шириной, без scale(): Firefox на части видеокарт рисует 2D-масштаб поверх 3D неверно
+    const nw = Math.round(w0 * sc); if (nw !== cw) { cw = nw; L.o.style.setProperty('--w', nw + 'px'); }
+    L.o.style.transform = `translate(-50%,-50%) translate(${(X.x / 100) * W}px,${(Y.x / 100) * PH}px)`;
     sh.style.transform = `rotateX(${rx}deg) rotateZ(${rz}deg) translateZ(${-1.1 * e * w0 * 0.3 - 40}px)`; sh.style.opacity = String(clamp(1 - 0.7 * e));
-    const big = small ? [w0 * 0.36, w0 * 0.34, w0 * 0.62] : [W * 0.3 / sc, -w0 * 0.02, w0 * 0.5];
+    const big = small ? [cw * 0.36, cw * 0.34, w0 * 0.62] : [W * 0.3, -cw * 0.02, w0 * 0.5];
     order.forEach((l, i) => {
-      const k = clamp(K[i].x / 100, 0, 1.08), r = Math.max(0, k * 2 - 1), slide = Math.min(1, k * 2) * w0 * 0.95;
+      const k = clamp(K[i].x / 100, 0, 1.08), r = Math.max(0, k * 2 - 1), slide = Math.min(1, k * 2) * cw * 0.95;
       const z = Z[i] * e * w0 * 0.3 + base[i] + U[i].x * 0.5 * e;
       l.style.transform = `translate3d(${big.map((v) => (r * v).toFixed(1) + 'px').join()}) rotateX(${mix(rx, 34 + ty.x, r)}deg) rotateZ(${mix(rz, -10 + tx.x + dr.x, r)}deg) translate3d(0,${slide * (1 - r)}px,${z * (1 - r)}px)`
         + (i ? '' : ` translateY(${mix(-100, 0, e) + 50}%) rotateX(${mix(-74, 0, e)}deg) translateY(-50%)`);
