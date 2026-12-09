@@ -143,7 +143,7 @@ if (scene && !calm) {
   const req = () => { if (shown) { late.add(draw); wake(); } };
   const val = (v: number, response: number, damping: number) => new Spring(v, req, response, damping);
   const E = val(0, 0.6, 0.8), F = val(0, 0.6, 0.85), X = val(64, 0.6, 0.82), Y = val(58, 0.6, 0.82), S = val(78, 0.6, 0.82);
-  const K = order.map(() => val(0, 0.56, 0.78)), U = order.map(() => val(0, 0.3, 0.7)), tx = val(0, 0.7, 0.9), ty = val(0, 0.7, 0.9), dr = val(0, 0.6, 0.45);
+  const K = order.map(() => val(0, 0.56, 0.78)), U = order.map(() => val(0, 0.3, 0.7)), tx = val(0, 0.7, 0.9), ty = val(0, 0.7, 0.9), dr = val(0, 0.6, 0.45), dy = val(0, 0.6, 0.6);
   let W = 1, PH = 1, w0 = 1, cw = 0; // размеры снимаются один раз, в кадре их не спрашиваем
   const size = () => { W = innerWidth; PH = pin.offsetHeight; L.o.style.removeProperty('--w'); w0 = L.o.offsetWidth; cw = 0; };
   let act = -1;
@@ -158,7 +158,7 @@ if (scene && !calm) {
   function draw() {
     gate();
     const e = clamp(E.x / 100, 0, 1.15), f = F.x / 100, small = W <= 800, sc = S.x / 100;
-    const rx = mix(mix(58, 62, e) + ty.x, 72, f), rz = mix(mix(-18, -34, e), 0, f) + tx.x * (1 - f * 0.7) + dr.x;
+    const rx = mix(mix(58, 62, e) + ty.x, 72, f) + dy.x, rz = mix(mix(-18, -34, e), 0, f) + tx.x * (1 - f * 0.7) + dr.x;
     // Размер меняется настоящей шириной, без scale(): Firefox на части видеокарт рисует 2D-масштаб поверх 3D неверно
     const nw = Math.round(w0 * sc); if (nw !== cw) { cw = nw; L.o.style.setProperty('--w', nw + 'px'); }
     L.o.style.transform = `translate(-50%,-50%) translate(${(X.x / 100) * W}px,${(Y.x / 100) * PH}px)`;
@@ -207,9 +207,11 @@ if (scene && !calm) {
   const jump = (i: number) => scrollTo({ top: scene.offsetTop + (at[i] + 0.2) * PH, behavior: 'smooth' });
   tabs.forEach((b, i) => b.addEventListener('click', () => jump(i)));
   order.forEach((l, i) => { l.addEventListener('click', () => { if (Math.abs(drag) < 6) jump(i); }); l.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && U[i].set(act < 0 ? 0 : 60)); l.addEventListener('pointerleave', () => U[i].set(0)); });
-  // Ноутбук можно взять и повернуть, отпущенный он пружинит обратно
-  L.o.addEventListener('pointerdown', (e) => { const x0 = e.clientX; drag = 0;
-    const mv = (m: PointerEvent) => { drag = m.clientX - x0; dr.set(clamp(drag / 4, -70, 70), true); }, up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); dr.set(0); };
+  // Ноутбук можно взять за любое место и крутить: вбок по кругу, мышью ещё и наклонять. Отпущенный, пружинит обратно
+  L.o.addEventListener('dragstart', (e) => e.preventDefault()); // иначе экран утаскивается как картинка
+  L.o.addEventListener('pointerdown', (e) => { if (e.button) return; const x0 = e.clientX, y0 = e.clientY, a = dr.x, b = dy.x; drag = 0;
+    const mv = (m: PointerEvent) => { const dx = m.clientX - x0, d = m.clientY - y0; drag = Math.hypot(dx, d); dr.set(a + dx / 3, true); if (m.pointerType === 'mouse') dy.set(clamp(b - d / 4, -40, 25), true); },
+      up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); dr.set((((dr.x % 360) + 540) % 360) - 180, true); dr.set(0); dy.set(0); };
     addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
   if (matchMedia('(hover:hover)').matches) pin.addEventListener('pointermove', (e) => { tx.set((e.clientX / innerWidth - 0.5) * 12); ty.set((0.5 - e.clientY / innerHeight) * 8); });
   // JustDay: просьба в островке меняет экран ноутбука

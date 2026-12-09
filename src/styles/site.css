@@ -121,7 +121,7 @@ html:not(.js) .tt{display:none}
 .live .pin .stage{position:absolute;inset:0;perspective:1800px}
 .live .pin .obj{position:absolute;margin:0;left:0;top:0;--w:min(760px,56vw,84svh);will-change:transform;cursor:grab;touch-action:pan-y;transform-style:preserve-3d}
 .live .pin .obj:active{cursor:grabbing}
-.live .pin .l{will-change:transform;user-select:none}
+.live .pin .l{will-change:transform;user-select:none;-webkit-user-drag:none}
 /* карточка шага внутри островка */
 #isl .card{position:absolute;inset:52px auto 0 0;width:min(620px,100vw - 24px);display:block;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
 #isl.carded .card{opacity:1;visibility:visible}
